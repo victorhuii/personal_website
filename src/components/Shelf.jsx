@@ -31,11 +31,11 @@ export default function ShelfCollection({ collection }) {
         {collection.items.map((item, index) => (
           <figure data-cursor-reveal="image" className="shelf-entry" key={item.title} style={{ animationDelay: `${index * 30}ms` }}>
             {item.url ? <a className="shelf-cover-link" href={item.url} target="_blank" rel="noopener noreferrer"
-              aria-label={`View ${item.title}${collection.sourceLabel ? ` on ${collection.sourceLabel}` : ""} (opens in a new tab)`}>
+              aria-label={item.linkLabel ?? `View ${item.title}${collection.sourceLabel ? ` on ${collection.sourceLabel}` : ""} (opens in a new tab)`}>
               <ShelfCover item={item} kind={collection.id} />
             </a> : <ShelfCover item={item} kind={collection.id} />}
             <figcaption className="shelf-caption">
-              {item.title}
+              {collection.id === "restaurants" && item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer" aria-label={item.linkLabel}>{item.title}</a> : item.title}
               {item.subtitle && <span className="shelf-caption-detail">{item.subtitle}</span>}
             </figcaption>
           </figure>

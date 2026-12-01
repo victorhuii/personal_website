@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import WorkBannerVideo from "./WorkBannerVideo";
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -51,7 +52,7 @@ export default function WorkCover({ project, priority = false }) {
     {project.logo ? <div className="work-company-cover" style={{ background: project.logoBackground }}>
       <img src={project.logo} alt={project.title} loading={priority ? "eager" : "lazy"} />
     </div> : <CoverArtwork project={project} />}
-    {cover.video ? <video key={source} className={`work-cover-media${ready ? " is-ready" : ""}`}
+    {cover.source ? <WorkBannerVideo key={cover.source} cover={cover} reduced={reduced} /> : cover.video ? <video key={source} className={`work-cover-media${ready ? " is-ready" : ""}`}
       src={cover.video} poster={cover.poster || undefined} autoPlay={!reduced} muted loop playsInline
       preload="metadata" aria-label={cover.alt || project.title}
       ref={videoRef}

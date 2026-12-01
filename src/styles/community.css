@@ -40,22 +40,23 @@
 .community-instagram svg { display: block; width: 20px; height: 20px; }
 .community-social-links { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
-.community-gallery-controls { display: flex; justify-content: flex-end; margin-top: 24px; }
+.community-gallery-controls { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
 .community-gallery-next {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--zinc-200);
-  border-radius: 50%;
-  background: #fff;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font: 400 26px/1 var(--font);
   color: var(--brown-600);
   cursor: pointer;
   transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
-.community-gallery-next svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.community-gallery-next:hover:not(:disabled) { background: var(--brown-50); border-color: var(--brown-300); }
+.community-gallery-next:hover:not(:disabled) { color: var(--brown-800); background: transparent; }
 .community-gallery-next:focus-visible { outline: 2px solid var(--brown-500); outline-offset: 4px; }
 .community-gallery-next:disabled { color: var(--zinc-400); cursor: default; }
 .community-gallery-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -163,15 +164,29 @@
   .community-story-identity h3 { font-size: 20px; }
   .community-instagram { width: 44px; height: 44px; flex-basis: 44px; margin-left: auto; }
 }
-/* Let WDB's real photos set their frame proportions without cropping people. */
-#community-wdb .community-polaroids { height: auto; padding: 24px 24px 30px; }
-#community-wdb .polaroid-card:nth-child(n) { width: 240px; flex: 0 1 240px; min-width: 0; }
+/* Keep community photos uncropped, with frame proportions matching each image. */
+:is(#community-wdb, #community-hackathons, #community-innovative-design, #community-cal-badminton) .community-polaroids { height: auto; padding: 24px 24px 30px; }
+:is(#community-wdb, #community-hackathons, #community-innovative-design, #community-cal-badminton) .polaroid-card:nth-child(n) { width: 240px; flex: 0 1 240px; min-width: 0; }
 #community-wdb .polaroid-card:nth-child(1) { width: 460px; flex-basis: 460px; }
 #community-wdb .polaroid-card:nth-child(3) { width: 340px; flex-basis: 340px; }
 @media (max-width: 1279px) {
-  #community-wdb .polaroid-card:nth-child(n) { width: min(260px, 100%); flex: 0 0 auto; }
+  :is(#community-wdb, #community-hackathons, #community-innovative-design, #community-cal-badminton) .polaroid-card:nth-child(n) { width: min(260px, 100%); flex: 0 0 auto; }
   #community-wdb .polaroid-card:nth-child(1) { width: min(380px, 100%); }
   #community-wdb .polaroid-card:nth-child(3) { width: min(300px, 100%); }
+}
+#community-innovative-design .polaroid-card:nth-child(2) { width: 340px; flex-basis: 340px; }
+#community-innovative-design .polaroid-card:nth-child(3) { width: 340px; flex-basis: 340px; }
+@media (max-width: 1279px) {
+  #community-innovative-design .polaroid-card:nth-child(2) { width: min(320px, 100%); flex-basis: auto; }
+  #community-innovative-design .polaroid-card:nth-child(3) { width: min(300px, 100%); flex-basis: auto; }
+}
+#community-cal-badminton .polaroid-card:nth-child(1) { width: 380px; flex-basis: 380px; }
+#community-cal-badminton .polaroid-card:nth-child(2),
+#community-cal-badminton .polaroid-card:nth-child(4) { width: 340px; flex-basis: 340px; }
+@media (max-width: 1279px) {
+  #community-cal-badminton .polaroid-card:nth-child(1) { width: min(360px, 100%); flex-basis: auto; }
+  #community-cal-badminton .polaroid-card:nth-child(2),
+  #community-cal-badminton .polaroid-card:nth-child(4) { width: min(320px, 100%); flex-basis: auto; }
 }
 @media (hover: hover) and (pointer: fine) {
   .communities-section .polaroid-card:hover { z-index: 10; }
@@ -184,4 +199,9 @@
   .polaroid-content, .polaroid-photo::before { transition: none; }
   .communities-section .polaroid-card:hover .polaroid-content { transform: rotate(var(--tilt)); }
   .polaroid-photo, .polaroid-photo:hover { transform: none; transition: none; }
+}
+
+#community-hackathons .polaroid-card:nth-child(-n+3) { width: 340px; flex-basis: 340px; }
+@media (max-width: 1279px) {
+  #community-hackathons .polaroid-card:nth-child(-n+3) { width: min(320px, 100%); flex-basis: auto; }
 }

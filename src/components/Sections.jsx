@@ -6,7 +6,6 @@ import InstagramIcon from "./InstagramIcon";
 import CommunityPhotoDialog from "./CommunityPhotoDialog";
 import useContentTransition from "../hooks/useContentTransition";
 import useDisclosureMotion from "../hooks/useDisclosureMotion";
-import { pulseConfirmation } from "../utils/motion";
 import "../styles/experience.css";
 import "../styles/community.css";
 import "../styles/philosophy.css";
@@ -164,16 +163,12 @@ function CommunityStory({ community }) {
         <span className="community-gallery-status" role="status" aria-atomic="true">
           {photos.length ? `Photos ${firstPhoto + 1}–${firstPhoto + photos.length} of ${community.photos.length}` : "No photos yet"}
         </span>
-        <button type="button" className="community-gallery-next"
-          aria-label={`Next photos for ${community.name}`} aria-controls={galleryId}
-          disabled={pageCount <= 1}
-          onClick={event => {
-            if (pageCount <= 1) return;
-            transitionPhotos(() => setPage((currentPage + 1) % pageCount));
-            pulseConfirmation(event.currentTarget);
-          }}>
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
-        </button>
+        {[-1, 1].map(direction => <button key={direction} type="button" className="community-gallery-next"
+          aria-label={`${direction < 0 ? "Previous" : "Next"} photos for ${community.name}`} aria-controls={galleryId}
+          disabled={direction < 0 ? currentPage === 0 : currentPage >= pageCount - 1}
+          onClick={() => transitionPhotos(() => setPage(currentPage + direction))}>
+          <span aria-hidden="true">{direction < 0 ? "<" : ">"}</span>
+        </button>)}
       </div>
     </article>
   );

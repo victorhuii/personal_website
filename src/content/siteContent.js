@@ -25,10 +25,10 @@ export const SITE = {
     location: "Bay Area · University of California, Berkeley",
     education: "B.A. Data Science & Business and Industrial Analytics",
     paragraphs: [
-      "I love exploring the intersection of data science and software engineering, and discovering how these technologies can be applied across different fields such as healthcare and pharmaceuticals, to make a meaningful impact on people's lives.",
+      "I love exploring the intersection of data science and software engineering, and discovering how these technologies can be applied across different fields such as healthcare and seismology, to make a meaningful impact on people's lives.",
       "I'm a hands-on learner who enjoys experimenting with new technologies and watching ideas come to life through projects. I'm especially interested in how AI can elevate human productivity, understand its limits, and push beyond them to bring out more of what people can do.",
       "In the future, I hope to build for causes I believe in and learn from people solving meaningful problems at scale, turning ambitious ideas into things people can actually use.",
-      "Outside of work, you'll find me playing badminton, lifting, DJing, cooking and baking, hosting dinner nights with friends, and eating lots of good food.",
+      "Outside of work, you'll find me playing badminton, fishing, lifting, DJing, cooking and baking, hosting dinner nights with friends, and eating lots of good food.",
       "On campus, I'm actively involved with 2 student organizations: Web Development @ Berkeley as a Software Engineer and Hackathons @ Berkeley as a Sponsorship Director.",
       "Three words to describe me: analytical, purposeful, proactive.",
     ],
@@ -43,7 +43,7 @@ export const NAV_LINKS = ["Hi!", "Experience", "Community", "Philosophy", "Shelf
 // Current roles first, then most recent end date; dates come from the resumes.
 export const EXPERIENCE = [
   {
-    company: "Berkeley Division of Undergraduate Education", role: "Lead Data Analyst", period: "Jan 2026 – Present", location: "Berkeley, CA",
+    company: "Berkeley Division of Undergraduate Education", website: "https://ue.berkeley.edu/", role: "Lead Data Analyst", period: "Jan 2026 – Present", location: "Berkeley, CA",
     logo: "/companies/berkeley.svg", logoBackground: "#003262",
     summary: "Building dashboards and validating student data for decisions across 7+ campus departments.",
     highlights: [
@@ -59,7 +59,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "Berkeley Seismological Laboratory", role: "Data Science Researcher", period: "May 2026 – Sep 2026", location: "Berkeley, CA",
+    company: "Berkeley Seismological Laboratory", website: "https://seismo.berkeley.edu/", role: "Data Science Researcher", period: "May 2026 – Sep 2026", location: "Berkeley, CA",
     logo: "/companies/berkeley.svg", logoBackground: "#003262",
     summary: "Processing seismic waveforms and analyzing velocity changes across California.",
     highlights: [
@@ -74,8 +74,8 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "VRChat", role: "Software Developer · Contract", period: "Jan 2026 – May 2026", location: "Berkeley, CA",
-    logo: "/companies/vrchat.png", logoBackground: "#f4f5f6",
+    company: "VRChat", website: "https://hello.vrchat.com/", role: "Software Developer · Contract", period: "Jan 2026 – May 2026", location: "Berkeley, CA",
+    logo: "/companies/vrchat.webp", logoBackground: "#f4f5f6",
     summary: "Built session-tracking services, engagement pipelines, and live monitoring for VRChat worlds.",
     highlights: [
       "Built backend services in Python (FastAPI) for user session tracking and world event logging, processing real-time interaction data across instances with 20–80 concurrent users per session.",
@@ -89,7 +89,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "Certis Oncology", role: "Software Developer · PM & Tech Lead · Contract", period: "Aug 2025 – Jan 2026", location: "Berkeley, CA",
+    company: "Certis Oncology", website: "https://www.certisoncology.com/", role: "Software Developer · PM & Tech Lead · Contract", period: "Aug 2025 – Jan 2026", location: "Berkeley, CA",
     logo: "/companies/certis-oncology.svg", logoBackground: "#102d46",
     summary: "Led 13 engineers and designers building natural-language analysis tools for cancer researchers.",
     highlights: [
@@ -105,7 +105,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "BLCK UNICRN", role: "Machine Learning Researcher", period: "Jan 2025 – Jun 2025", location: "Berkeley, CA",
+    company: "BLCK UNICRN", website: "https://blckunicrn.com/", role: "Machine Learning Researcher", period: "Jan 2025 – Jun 2025", location: "Berkeley, CA",
     logo: "/companies/blck-unicrn.svg", logoBackground: "#17151f",
     summary: "Segmented customer behavior and built models for subscription and lifetime-value prediction.",
     highlights: [
@@ -121,8 +121,8 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "Recidiviz", role: "Software Developer · Contract", period: "Jan 2025 – May 2025", location: "Berkeley, CA",
-    logo: "/companies/recidiviz.png", logoBackground: "#fff",
+    company: "Recidiviz", website: "https://www.recidiviz.org/", role: "Software Developer · Contract", period: "Jan 2025 – May 2025", location: "Berkeley, CA",
+    logo: "/companies/recidiviz.webp", logoBackground: "#fff",
     summary: "Built AI-assisted SMS check-ins and review tools that reduced manual drafting and follow-up delays.",
     highlights: [
       "Engineered an LLM-powered SMS check-in system using TypeScript, LangChain, and Twilio, processing 100+ weekly patrol officer case notes into personalized messages, reducing manual drafting time by 60% while flagging urgent needs.",
@@ -137,7 +137,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "Lafayette Square", role: "Software Developer · Contract", period: "Jan 2025 – May 2025", location: "Berkeley, CA",
+    company: "Lafayette Square", website: "https://www.lafayettesquare.com/", role: "Software Developer · Contract", period: "Jan 2025 – May 2025", location: "Berkeley, CA",
     logo: "/companies/lafayette-square.svg", logoBackground: "#eef3ee",
     summary: "Built economic-data APIs and customizable reports for investment teams serving 20+ clients.",
     highlights: [
@@ -151,8 +151,8 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "PayPal", role: "Software Developer · Contract", period: "Sep 2024 – Dec 2024", location: "Berkeley, CA",
-    logo: "/companies/paypal.png", logoBackground: "#f0f6ff",
+    company: "PayPal", website: "https://www.paypal.com/", role: "Software Developer · Contract", period: "Sep 2024 – Dec 2024", location: "Berkeley, CA",
+    logo: "/companies/paypal.webp", logoBackground: "#f0f6ff",
     summary: "Built PRD analytics, multi-agent reviews, and contextual engineering-progress summaries.",
     highlights: [
       "Built a Next.js analytics dashboard to compare PRD readiness metrics, multi-agent review results, and feedback trends, helping product and engineering teams prioritize documentation improvements across individual PRD drafts.",
@@ -167,7 +167,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "Mindful Quality", role: "Machine Learning Engineer Intern", period: "May 2024 – Sep 2024", location: "Berkeley, CA",
+    company: "Mindful Quality", website: "https://www.mindfulquality.com/", role: "Machine Learning Engineer Intern", period: "May 2024 – Sep 2024", location: "Berkeley, CA",
     logo: "/companies/mindful-quality.svg", logoBackground: "#fff",
     summary: "Fine-tuned language models for pharmaceutical document classification and report generation.",
     highlights: [
@@ -208,10 +208,10 @@ export const COMMUNITIES = [
     instagramUrl: "https://www.instagram.com/calhacks/",
     description: "Building things with even cooler people.",
     photos: [
-      { id: "hack-1", src: "", caption: "Hackathon weekend!" },
-      { id: "hack-2", src: "", caption: "The best team" },
-      { id: "hack-3", src: "", caption: "Building together" },
-      { id: "hack-4", src: "", caption: "Until next time ♡" },
+      { id: "hack-1", src: "/communities/hackathons/group.jpg", caption: "Cal Hacks 13.0 Team", fit: "contain", ratio: "5777 / 3851" },
+      { id: "hack-2", src: "/communities/hackathons/venue.jpg", caption: "Cal Hacks 13.0 · Palace of Fine Arts", fit: "contain", ratio: "3600 / 2400" },
+      { id: "hack-3", src: "/communities/hackathons/sponsor-team.jpeg", caption: "AI Hackathon 26 Sponsor Team", fit: "contain", ratio: "5712 / 4284" },
+      { id: "hack-4", src: "/communities/hackathons/lake-shasta.jpeg", caption: "Retreat at Lake Shasta", fit: "contain", ratio: "3000 / 4032" },
     ],
   },
   {
@@ -224,10 +224,10 @@ export const COMMUNITIES = [
     instagramUrl: "https://www.instagram.com/innodatcal/",
     description: "A creative community bringing design, photography, and ideas to life.",
     photos: [
-      { id: "innod-1", src: "", caption: "The InnoD community ♡" },
-      { id: "innod-2", src: "", caption: "Creating together" },
-      { id: "innod-3", src: "", caption: "A different perspective" },
-      { id: "innod-4", src: "", caption: "Little moments, big ideas" },
+      { id: "innod-1", src: "/communities/innod/mt-tam.jpg", caption: "Mt. Tam", fit: "contain", ratio: "1206 / 1507" },
+      { id: "innod-2", src: "/communities/innod/picnic.jpg", caption: "Picnic", fit: "contain", ratio: "1800 / 1350" },
+      { id: "innod-3", src: "/communities/innod/lineage.jpg", caption: "Lineage", fit: "contain", ratio: "585 / 390" },
+      { id: "innod-4", src: "/communities/innod/playground.jpg", caption: "Playground", fit: "contain", ratio: "1112 / 1488" },
     ],
   },
   {
@@ -240,10 +240,10 @@ export const COMMUNITIES = [
     instagramUrl: "https://www.instagram.com/cal_badminton/",
     description: "A community built around badminton and a shared love of the game.",
     photos: [
-      { id: "badminton-1", src: "", caption: "On court" },
-      { id: "badminton-2", src: "", caption: "Good rallies, good company" },
-      { id: "badminton-3", src: "", caption: "Practice days" },
-      { id: "badminton-4", src: "", caption: "Cal Badminton ♡" },
+      { id: "badminton-1", src: "/communities/cal-badminton/team.jpg", caption: "Team", fit: "contain", ratio: "1170 / 780" },
+      { id: "badminton-2", src: "/communities/cal-badminton/stanford-meet.jpg", caption: "Stanford Meet", fit: "contain", ratio: "1800 / 1200" },
+      { id: "badminton-3", src: "/communities/cal-badminton/ucsd-ucla-meets.svg", caption: "UCSD & UCLA Meets", fit: "contain", ratio: "1200 / 1500" },
+      { id: "badminton-4", src: "/communities/cal-badminton/retreat.jpg", caption: "Retreat", fit: "contain", ratio: "1800 / 1350" },
     ],
   },
 ];
@@ -275,21 +275,21 @@ export const SHELF_COLLECTIONS = [
   {
     id: "restaurants", label: "Restaurants", sourceLabel: "Beli @vkitorr", sourceUrl: "https://beliapp.co/app/vkitorr",
     items: [
-      { title: "Okonomiyaki Kyochabana Minamisemba", subtitle: "Okonomiyaki", image: "/shelf/restaurant-kyochabana.jpg", imageAlt: "Tomato okonomiyaki from Kyochabana Minamisemba", favorite: true },
-      { title: "Daeho Kalbijjim", subtitle: "Korean", image: "/shelf/restaurant-daeho.jpg", imageAlt: "Daeho kalbijjim topped with melted cheese", favorite: true },
-      { title: "Lemonleaf Grill", subtitle: "Thai", image: "/shelf/restaurant-lemonleaf.webp", imageAlt: "Shrimp pad Thai from Lemonleaf Grill's website", favorite: true },
-      { title: "Yume Ga Arukara", subtitle: "Japanese udon", image: "/shelf/restaurant-yume.jpg", imageAlt: "Fresh broth being poured into a bowl of udon at Yume Ga Arukara", favorite: true },
-      { title: "Cremia", subtitle: "Ice cream", image: "/shelf/restaurant-cremia.png", imageAlt: "Cremia soft-serve ice cream in a langue de chat cone", imageFit: "contain", favorite: true },
+      { title: "Okonomiyaki Kyochabana Minamisemba", url: "https://www.google.com/maps/search/?api=1&query=Okonomiyaki%20Kyochabana%20Minamisemba%2C%202-6-5%20Bakuromachi%2C%20Chuo%20Ward%2C%20Osaka%2C%20Japan", linkLabel: "Open Okonomiyaki Kyochabana Minamisemba in Google Maps (opens in a new tab)", subtitle: "Okonomiyaki", image: "/shelf/restaurant-kyochabana.jpg", imageAlt: "Tomato okonomiyaki from Kyochabana Minamisemba", favorite: true },
+      { title: "Daeho Kalbijjim", url: "https://www.google.com/maps/search/?api=1&query=Daeho%20Kalbijjim%2C%20213%202nd%20Ave%2C%20San%20Mateo%2C%20CA%2094401", linkLabel: "Open Daeho Kalbijjim in Google Maps (opens in a new tab)", subtitle: "Korean", image: "/shelf/restaurant-daeho.jpg", imageAlt: "Daeho kalbijjim topped with melted cheese", favorite: true },
+      { title: "Lemonleaf Grill", url: "https://www.google.com/maps/search/?api=1&query=Lemonleaf%20Grill%2C%20536%20S%20Broadway%2C%20Hicksville%2C%20NY%2011801", linkLabel: "Open Lemonleaf Grill in Google Maps (opens in a new tab)", subtitle: "Thai", image: "/shelf/restaurant-lemonleaf.webp", imageAlt: "Shrimp pad Thai from Lemonleaf Grill's website", favorite: true },
+      { title: "Yume Ga Arukara", url: "https://www.google.com/maps/search/?api=1&query=Yume%20Ga%20Arukara%2C%20Boston%2C%20MA", linkLabel: "Open Yume Ga Arukara in Google Maps (opens in a new tab)", subtitle: "Japanese udon", image: "/shelf/restaurant-yume.jpg", imageAlt: "Fresh broth being poured into a bowl of udon at Yume Ga Arukara", favorite: true },
+      { title: "Cremia", url: "https://www.google.com/maps/search/?api=1&query=Cremia%2C%20Macau", linkLabel: "Open Cremia in Google Maps (opens in a new tab)", subtitle: "Ice cream", image: "/shelf/restaurant-cremia.webp", imageAlt: "Cremia soft-serve ice cream in a langue de chat cone", imageFit: "contain", favorite: true },
     ],
   },
   {
     id: "movies", label: "Movies",
     items: [
-      { title: "My Neighbor Totoro", image: "/shelf/movie-totoro.jpg", favorite: true },
-      { title: "Spirited Away", image: "/shelf/movie-spirited-away.png", favorite: true },
+      { title: "My Neighbor Totoro", image: "/shelf/movie-totoro.webp", favorite: true },
+      { title: "Spirited Away", image: "/shelf/movie-spirited-away.webp", favorite: true },
       { title: "Ratatouille", image: "/shelf/movie-ratatouille.jpg", favorite: true },
       { title: "Spider-Man: Into the Spider-Verse", image: "/shelf/movie-spider-verse.jpg", favorite: true },
-      { title: "Interstellar", image: "/shelf/movie-interstellar.jpg", favorite: true },
+      { title: "Interstellar", image: "/shelf/movie-interstellar.webp", favorite: true },
     ],
   },
 ];

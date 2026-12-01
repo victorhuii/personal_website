@@ -18,11 +18,11 @@ export const MISSION_GUARD = {
   apiDocs: "https://spacecraft-anomaly-project.onrender.com/docs",
   readme: `${repository}/blob/main/README.md`,
   dashboard: {
-    src: "/projects/missionguard/telemetry-dashboard.png", width: 3462, height: 2110,
+    src: "/projects/missionguard/telemetry-dashboard.webp", width: 3462, height: 2110,
     alt: "MissionGuard Telemetry Monitor showing channel A-2, historical replay controls, sensor readings, NASA-labeled anomaly intervals, and statistical detection scores.",
   },
   analytics: {
-    src: "/projects/missionguard/model-analytics.png", width: 3450, height: 2108,
+    src: "/projects/missionguard/model-analytics.webp", width: 3450, height: 2108,
     alt: "MissionGuard analytics comparing Rolling Std, Multi-Scale, and command-aware LSTM on development channel A-2, with F1 scores and classification counts.",
   },
   sources: {

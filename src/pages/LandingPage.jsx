@@ -33,7 +33,7 @@ const SLIDES = [
       "SAN FRANCISCO / GOLDEN GATE",
 
     imageSrc:
-      "/creation/golden-gate-silhouette.png",
+      "/creation/golden-gate-silhouette.webp",
 
     zoom: 1.02,
 
@@ -49,7 +49,7 @@ const SLIDES = [
       "MOONLIT LAKE / REFLECTION",
 
     imageSrc:
-      "/creation/tree-moon-silhouette.png",
+      "/creation/tree-moon-silhouette.webp",
 
     zoom: 1.01,
 

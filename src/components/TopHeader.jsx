@@ -38,7 +38,7 @@ export default function TopHeader({ page }) {
             <span className="header-origin-state">Bay Area</span>
           </span>
           <span className="header-origin-signature">
-            <img className="header-sleeping-dog" src="/illustrations/snoopy-sleeping.png"
+            <img className="header-sleeping-dog" src="/illustrations/snoopy-sleeping.webp"
               width="56" height="56" alt="Snoopy sleeping on his doghouse" />
             <span className="header-origin-name" lang="zh">{SITE.about.chineseName}</span>
           </span>

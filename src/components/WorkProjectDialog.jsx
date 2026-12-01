@@ -77,18 +77,20 @@ export default function WorkProjectDialog({ project, projects, triggerRef, onSel
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
           </button>
         </div>
-        <article ref={bodyRef} className="work-dialog-body" key={project.id}>
+        <article ref={bodyRef} className={`work-dialog-body${project.kind === "experience" ? " work-experience-detail" : ""}`} key={project.id}>
           {project.logo ? <div className="work-project-mark work-project-company-logo" style={{ background: project.logoBackground }}>
             <img src={project.logo} alt="" />
           </div> : <div className="work-project-mark" aria-hidden="true">{project.mark || project.title[0]}</div>}
-          <h2 id={`work-title-${project.id}`} className="work-project-title">{project.title}</h2>
+          <h2 id={`work-title-${project.id}`} className={`work-project-title${project.website ? " has-website" : ""}`}>{project.title}</h2>
+          {project.website && <a className="work-project-website" href={project.website} target="_blank" rel="noopener noreferrer">
+            {new URL(project.website).hostname.replace(/^www\./, "")}<span aria-hidden="true"> ↗</span>
+          </a>}
           {project.template && <p className="work-template-label">Project template — replace with your own work</p>}
-          <dl className="work-project-meta">
-            <div><dt>Year</dt><dd>{project.year || "—"}</dd></div>
+          <dl className={`work-project-meta${project.kind === "experience" ? " work-experience-meta" : ""}`}>
+            <div><dt>Dates</dt><dd>{project.year || "—"}</dd></div>
             <div><dt>Role</dt><dd>{project.role}</dd></div>
             {project.kind === "experience" ? <>
-              <div><dt>Org</dt><dd>{project.org || "—"}</dd></div>
-              <div><dt>With</dt><dd>{project.with?.length ? project.with.map(person => <span className="work-project-person" key={person}>{person}</span>) : "—"}</dd></div>
+              {project.location && <div><dt>Location</dt><dd>{project.location}</dd></div>}
             </> : <>
               <div><dt>Focus</dt><dd>{project.category}</dd></div>
               <div><dt>Stack</dt><dd>{project.stack?.length ? project.stack.join(" · ") : "—"}</dd></div>
@@ -97,21 +99,22 @@ export default function WorkProjectDialog({ project, projects, triggerRef, onSel
           {links.length > 0 && <nav className="work-project-links" aria-label="Project resources">
             {links.map(link => <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true"> ↗</span></a>)}
           </nav>}
-          <div className="work-project-hero"><WorkCover project={project} priority /></div>
+          {project.kind === "experience" ? <header className="work-experience-intro"><h3>{project.focus}</h3><p>{project.summary}</p></header> : <div className="work-project-hero"><WorkCover project={project} priority /></div>}
           <section className="work-detail-split">
-            <div><p className="work-eyebrow">{project.overviewLabel || "The problem"}</p><h3>{project.problem}</h3></div>
+            <div><h3 className="work-section-heading">{project.overviewLabel || "The problem"}</h3>{project.kind !== "experience" && <p>{project.problem}</p>}</div>
             <div className="work-prose">
               {(project.overview || []).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
               {project.overviewBullets?.length > 0 && <ul>{project.overviewBullets.map((bullet, index) => <li key={bullet} style={{ "--row-index": index }}>{bullet}</li>)}</ul>}
             </div>
           </section>
           {(project.sections || []).map(section => <section className="work-detail-split work-detail-section" key={section.label}>
-            <div><p className="work-eyebrow">{section.label}</p>{section.title && <h3>{section.title}</h3>}</div>
+            <div><h3 className="work-section-heading">{section.label}</h3>{section.title && <p>{section.title}</p>}</div>
             <div className="work-prose">
               {(section.paragraphs || []).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
               {section.bullets?.length > 0 && <ul>{section.bullets.map((item, index) => <li key={index} style={{ "--row-index": index }}>{item}</li>)}</ul>}
             </div>
           </section>)}
+          {project.tools?.length > 0 && <section className="work-detail-split work-detail-section"><div><h3 className="work-section-heading">Skills & tools</h3></div><ul className="work-experience-tools" aria-label="Skills and tools">{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul></section>}
           {project.gallery?.length > 0 && <section className="work-gallery">
             <p className="work-eyebrow">Screenshots & demo</p>
             {project.gallery.map((item, index) => <figure className="work-gallery-item" key={index}>

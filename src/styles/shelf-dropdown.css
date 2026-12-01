@@ -7,3 +7,6 @@
 .shelf-cover-link { display: block; }
 .shelf-cover-link:focus-visible { outline: 2px solid var(--brown-500); outline-offset: 4px; }
 .shelf-empty { grid-column: 1 / -1; margin: 0; color: var(--zinc-400); font-size: 14px; }
+
+.shelf-caption > a { color: inherit; }
+.shelf-caption > a:hover { text-decoration: underline; text-underline-offset: 3px; }

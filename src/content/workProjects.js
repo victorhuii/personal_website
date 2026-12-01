@@ -3,26 +3,29 @@
 // Duplicate an entry, give it a unique id, and replace its content with your work.
 // Assets go in public/work/; paths below then look like "/work/project-cover.jpg".
 import { EXPERIENCE } from "./siteContent";
+import { WORK_BANNERS } from "./workBannerMedia";
+import { WORK_EXPERIENCE_DETAILS } from "./workExperienceDetails";
 
-// Company cards use the same dates and accomplishments as the About page.
-// Add org, with, gallery, or links to an experience when those details are ready.
+// Company cards share dates and roles with About; the detail copy separates contributions from outcomes.
 export const COMPANY_WORK = EXPERIENCE.map(experience => ({
   id: `company-${experience.company.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
   kind: "experience",
   title: experience.company,
+  website: experience.website,
   year: experience.period,
   role: experience.role,
-  org: experience.org || "—",
-  with: experience.with || [],
+  location: experience.location,
+  focus: WORK_EXPERIENCE_DETAILS[experience.company]?.focus,
+  tools: experience.tools,
   logo: experience.logo,
   logoBackground: experience.logoBackground,
+  cover: WORK_BANNERS[experience.company],
   summary: experience.summary,
   problem: experience.summary,
-  overviewLabel: "Responsibilities",
-  overviewBullets: experience.highlights,
+  overviewLabel: "What I built",
+  overviewBullets: WORK_EXPERIENCE_DETAILS[experience.company]?.contribution || experience.highlights,
   sections: [
-    { label: "Skills & tools", paragraphs: [experience.tools.join(" · ")] },
-    { label: "Key achievements", bullets: experience.achievements },
+    { label: "Key achievements", bullets: WORK_EXPERIENCE_DETAILS[experience.company]?.outcomes || experience.achievements },
   ],
   gallery: experience.gallery || [],
   links: experience.links || [],

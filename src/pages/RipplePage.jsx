@@ -93,7 +93,7 @@ export default function RipplePage() {
           aria-label="Victor — back to intro"
         >
           <img
-            src="/intro/victor-mark.png"
+            src="/intro/victor-mark.webp"
             alt="Victor"
           />
 

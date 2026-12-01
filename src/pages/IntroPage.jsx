@@ -3,16 +3,16 @@ import { SITE } from "../content/siteContent";
 import TypedTagline from "../components/TypedTagline";
 import CompactNavigation from "../components/CompactNavigation";
 
-const PAINTING_FRAME = "/intro/white-painted-studio-frame.png";
+const PAINTING_FRAME = "/intro/white-painted-studio-frame.webp";
 const PAINTINGS = [
   {
-    src: "/intro/painted-golden-gate-essentials-v2.png",
+    src: "/intro/painted-golden-gate-essentials-v2.webp",
     title: "Golden Gate, after dark",
     alt: "Victor in an ESSENTIALS / FEAR OF GOD hoodie at the Golden Gate Bridge, in four-color comic screen-print textures inside a white brush-painted studio frame",
     cropClass: "intro-artwork-image--framed-source",
   },
   {
-    src: "/intro/purple-flower-ochre-sun.png",
+    src: "/intro/purple-flower-ochre-sun.webp",
     title: "Purple flower study",
     alt: "An open-petal purple flower with a warm ochre sun and lavender paint splashes, inside a white brush-painted wooden studio frame",
   },
@@ -73,7 +73,7 @@ export default function IntroPage({ leaving = false, onEnter }) {
                     <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 0 1" />
                   </filter>
                 </defs>
-                <image href="/intro/victor-mark.png" width="1588" height="1032" filter={`url(#${signatureFilterId})`} />
+                <image href="/intro/victor-mark.webp" width="1588" height="1032" filter={`url(#${signatureFilterId})`} />
               </svg>
             </span>
           </button>
