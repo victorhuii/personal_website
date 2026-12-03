@@ -174,3 +174,25 @@
   .work-experience-detail .work-detail-split { grid-template-columns: 1fr; gap: 14px; }
   .work-experience-intro { margin: 26px 0 28px; }
 }
+
+.work-group + .work-group { margin-top: clamp(40px, 6vw, 80px); }
+.work-group-title { margin: 0 0 20px; color: #18181b; font-size: 21px; font-weight: 600; line-height: 1.3; }
+.work-card-label { box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; width: 100%; padding: 12px 4px 0; }
+.work-card-title { flex: 1 1 8rem; min-width: 0; color: #18181b; font-size: 16px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.work-card-detail { margin-left: auto; color: #52525b; font-size: 13px; line-height: 1.4; text-align: right; }
+.work-card-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.work-group .work-card-description { padding: 5px 4px 0; opacity: 1; transform: none; }
+.projects-main .work-cover-media, .work-project-hero .work-cover-media { object-fit: contain; }
+.projects-main .work-cover, .work-project-hero .work-cover { background: #f4f4f5; }
+.projects-main .work-art, .work-project-hero .work-art { background: transparent; }
+.projects-main .work-art-grain, .projects-main .work-art-glass,
+.work-project-hero .work-art-grain, .work-project-hero .work-art-glass { display: none; }
+.work-project-hero { margin-inline: 0; }
+.work-project-hero figcaption { padding: 8px 4px 0; color: #52525b; font-size: 14px; }
+@media (min-width: 1024px) {
+  .work-grid--featured { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .work-portfolio-meta { grid-template-columns: 1fr 1fr 1.4fr; }
+}
+.work-project-links + .work-detail-split { margin-top: 32px; }

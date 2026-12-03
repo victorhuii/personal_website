@@ -1,0 +1,1500 @@
+[
+  {
+    "id": "scene-ledger",
+    "title": "SceneLedger",
+    "summary": "Versioned Sentinel-2 catalog search with exact polygon intersection, snapshot-bound pagination and verifiable page receipts.",
+    "category": "Software Engineering",
+    "role": "Original implementation",
+    "stack": [
+      "Python",
+      "SQLite R-tree",
+      "Shapely",
+      "MCP"
+    ],
+    "problem": "A satellite catalog may update between result pages, so repeating a selection requires a record of the original snapshot and query.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built bounded STAC capture, transactional SQLite publication, exact footprint retrieval, snapshot-bound cursors and independent geometry checks."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "A SQLite transaction publishes each observed STAC capture. R-tree pruning precedes exact polygon intersection, and keyset cursors stay bound to their snapshot across publication."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Independent geometry checks agreed on all 234 real scene matches. The old cursor preserved all 1,000 IDs across a synthetic publication. The R-tree pruned 87.6% of candidates on the 4,000-scene synthetic workload.",
+          "The real capture covers one region. On the 30-scene audit sample, indexed search was slightly slower than the full scan."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/scene-ledger"
+      },
+      {
+        "label": "Recorded demo",
+        "href": "https://scene-ledger.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/scene-ledger/blob/main/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/scene-ledger/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/scene-ledger/blob/main/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/scene-ledger.webp",
+      "alt": "SceneLedger · Actual recorded walkthrough screenshot"
+    },
+    "coverCaption": "Actual recorded walkthrough screenshot.",
+    "gallery": [
+      {
+        "image": "/projects/catalog/scene-ledger-mobile.webp",
+        "alt": "SceneLedger mobile interface",
+        "caption": "Recorded walkthrough on a mobile viewport."
+      }
+    ]
+  },
+  {
+    "id": "transit-reconcile",
+    "title": "Transit Reconcile",
+    "summary": "Auditable trip reconciliation across archived MBTA Blue Line observations and historical GTFS schedules.",
+    "category": "Software Engineering",
+    "role": "Original implementation",
+    "stack": [
+      "Python",
+      "DuckDB",
+      "GTFS",
+      "MCP"
+    ],
+    "problem": "The nearest scheduled train is not always the same trip as an observed sequence of stops.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built versioned GTFS ingestion, ordered stop alignment, provenance and provisional deferral, then compared it against nearest-time baselines on held-out dates."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "A staged DuckDB build joins GTFS service-day schedules and archived movement data. Ordered stop alignment checks candidates on observed stop IDs and times, with explicit deferral and source locators."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Ordered stop alignment recovered 949 of 1,264 issued masked trip IDs versus 409 for nearest-time matching on the same pool across four held-out dates.",
+          "The policy missed the 90% development precision target. Naturally unmatched groups lack independently verified assignments."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/transit-reconcile"
+      },
+      {
+        "label": "Recorded demo",
+        "href": "https://transit-reconcile.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/transit-reconcile/blob/main/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/transit-reconcile/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/transit-reconcile/blob/main/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/transit-reconcile.webp",
+      "alt": "Transit Reconcile · Actual recorded walkthrough screenshot"
+    },
+    "coverCaption": "Actual recorded walkthrough screenshot.",
+    "gallery": [
+      {
+        "image": "/projects/catalog/transit-reconcile-mobile.webp",
+        "alt": "Transit Reconcile mobile interface",
+        "caption": "Recorded walkthrough on a mobile viewport."
+      }
+    ]
+  },
+  {
+    "id": "exchange-matching-engine",
+    "title": "Exchange Matching Engine",
+    "summary": "C++20 price-time matching with durable acknowledgments, idempotent retries, snapshots, and deterministic recovery.",
+    "category": "Software Engineering",
+    "role": "Original implementation",
+    "stack": [
+      "C++20",
+      "Python",
+      "JavaScript"
+    ],
+    "problem": "An exchange has to give orders deterministic priority and recover acknowledged trades after a restart.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Implemented order matching, indexed cancellation, a checksummed write-ahead log, snapshots and restart verification."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "The C++20 engine uses price levels and FIFO order queues for price–time priority. Integer units make replay deterministic. The write-ahead log and snapshots make an acknowledged command recoverable."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Independent reference and bounded mixed-session recovery campaign.",
+          "Synthetic local exchange; measured throughput is not production venue latency."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/exchange-matching-engine"
+      },
+      {
+        "label": "Recorded demo",
+        "href": "https://exchange-matching-engine.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/exchange-matching-engine/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/exchange-matching-engine/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/exchange-matching-engine/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/exchange-matching-engine.webp",
+      "alt": "Exchange Matching Engine · Generated matching demo figure"
+    },
+    "coverCaption": "Generated matching demo figure.",
+    "featured": 1
+  },
+  {
+    "id": "market-data-replay",
+    "title": "Market Data Replay",
+    "summary": "Bounded ITCH-subset decoding and MoldUDP64 replay with sequence checks, overlapping retransmissions, and atomic packet recovery.",
+    "category": "Software Engineering",
+    "role": "Original implementation",
+    "stack": [
+      "C++20",
+      "Python"
+    ],
+    "problem": "Market-data consumers need to rebuild an order book without applying a duplicate packet or committing part of an invalid one.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Implemented bounded binary decoding, sequence validation, deduplication, touched-node rollback and recovery checks."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "The decoder validates ITCH and MoldUDP64 units before changing the order book. Touched-node rollback bounds recovery work and avoids copying the whole book for each packet."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Independent book reference, sanitizer checks, and allocation-failure rollback evidence.",
+          "No live feed, PCAP parser or retransmission requester; checksum is not authentication."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/market-data-replay"
+      },
+      {
+        "label": "Recorded demo",
+        "href": "https://market-data-replay.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/market-data-replay/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/market-data-replay/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/market-data-replay/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/market-data-replay.webp",
+      "alt": "Market Data Replay · Generated benchmark figure"
+    },
+    "coverCaption": "Generated benchmark figure."
+  },
+  {
+    "id": "walk-forward-lab",
+    "title": "Walk-Forward Lab",
+    "summary": "Causal industry-allocation research with frozen selection, drift-aware costs, and dependence-aware historical uncertainty.",
+    "category": "Quant",
+    "role": "Original implementation",
+    "stack": [
+      "Python",
+      "NumPy",
+      "SQLite"
+    ],
+    "problem": "A historical allocation model can appear stronger if tuning or trading assumptions use information from the evaluation period.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built the time-ordered training and backtest pipeline, declared the model selection procedure, and evaluated costs and uncertainty."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "A rolling research pipeline fits only on past data, freezes model selection and applies trading costs to subsequent decisions. Dependence-aware resampling tests how uncertain the historical result is."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Official-source historical study with an uncertain, cost-sensitive model advantage.",
+          "Research baskets are not directly investable; the published study does not establish a reliable edge."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/walk-forward-lab"
+      },
+      {
+        "label": "Recorded demo",
+        "href": "https://walk-forward-lab.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/walk-forward-lab/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/walk-forward-lab/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/walk-forward-lab/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/walk-forward-lab.webp",
+      "alt": "Walk-Forward Lab · Generated historical evaluation figure"
+    },
+    "coverCaption": "Generated historical evaluation figure."
+  },
+  {
+    "id": "market-research-lab",
+    "title": "MarketLab",
+    "summary": "Local market-making research, explicit simulated fill assumptions, and a deterministic exchange sandbox.",
+    "category": "Quant",
+    "role": "Original implementation",
+    "stack": [
+      "Python",
+      "JavaScript"
+    ],
+    "problem": "Research on order-book signals and trading strategies depends on explicit assumptions about fills and access to future information.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built the local exchange, reproducible replay and research pipeline, and a workbench for inspecting signal and fill assumptions."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "The deterministic exchange produces repeatable execution scenarios. Research features, session splits and simulated fills are separate to keep look-ahead and execution assumptions inspectable."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Causal research/execution separation with synthetic demonstration evidence.",
+          "Synthetic demos and simulated fills are labeled; no real profitability claim."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/market-research-lab"
+      },
+      {
+        "label": "Recorded demo",
+        "href": "https://market-research-lab.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/market-research-lab/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/market-research-lab/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/market-research-lab/blob/main/docs/DEPLOYMENT.md"
+      },
+      {
+        "label": "Agensi research skill",
+        "href": "https://github.com/victorhuii/market-research-lab/tree/main/agensi"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/market-research-lab.webp",
+      "alt": "MarketLab · Generated result figure"
+    },
+    "coverCaption": "Generated result figure."
+  },
+  {
+    "id": "portfolio-risk-engine",
+    "title": "Portfolio Risk Engine",
+    "summary": "Covariance estimates, exact empirical expected shortfall, risk attribution, and causal VaR forecast diagnostics.",
+    "category": "Quant",
+    "role": "Original implementation",
+    "stack": [
+      "Python",
+      "NumPy"
+    ],
+    "problem": "Portfolio risk estimates can vary materially with covariance and tail assumptions.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Implemented covariance alternatives, loss estimates, marginal risk attribution and independent numeric checks."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "Covariance estimates, historical scenarios and numerical references share a common risk interface. This supports clean comparisons of model assumptions and coverage failures."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Numerical references and historical coverage failures are reported together.",
+          "Linear hypothetical exposures; no nonlinear instruments, funding, liquidity or formal ES backtest."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/portfolio-risk-engine"
+      },
+      {
+        "label": "Recorded demo",
+        "href": "https://portfolio-risk-engine-a7b.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/portfolio-risk-engine/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/portfolio-risk-engine/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/portfolio-risk-engine/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/portfolio-risk-engine.webp",
+      "alt": "Portfolio Risk Engine · Generated result figure"
+    },
+    "coverCaption": "Generated result figure."
+  },
+  {
+    "id": "optimal-execution-lab",
+    "title": "Optimal Execution Lab",
+    "summary": "Capacity-constrained sell scheduling with convex objective-gap bounds and independent cash-path validation.",
+    "category": "Quant",
+    "role": "Original implementation",
+    "stack": [
+      "Python",
+      "NumPy"
+    ],
+    "problem": "A large order must be split across time while balancing execution cost, risk and participation limits.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Implemented constrained schedules, objective-gap checks, analytic references and scenario simulation."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "The optimizer solves a capped allocation problem with explicit execution costs. Analytic and integer-grid checks expose objective error independently of the simulation."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Analytic, KKT and integer-grid references plus hypothetical simulation checks.",
+          "Almgren-Chriss-inspired model variant with hypothetical coefficients and no broker execution."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/optimal-execution-lab"
+      },
+      {
+        "label": "Recorded demo",
+        "href": "https://optimal-execution-lab.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/optimal-execution-lab/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/optimal-execution-lab/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/optimal-execution-lab/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/optimal-execution-lab.webp",
+      "alt": "Optimal Execution Lab · Generated result figure"
+    },
+    "coverCaption": "Generated result figure."
+  },
+  {
+    "id": "american-option-engine",
+    "title": "American Option Engine",
+    "summary": "European and American put PDE pricing with policy iteration, projected SOR, Greeks, and grid-error evidence.",
+    "category": "Quant",
+    "role": "Original implementation",
+    "stack": [
+      "C++20",
+      "Python"
+    ],
+    "problem": "An American option can be exercised early, so pricing must account for the exercise decision at each step.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Implemented bounded C++ pricing solvers, Greeks, exercise-frontier output and cross-checks against independent references."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "A finite-difference grid and an early-exercise constraint make the numeric assumptions visible. Independent binomial and analytic comparisons separate solver behavior from model assumptions."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Independent analytic/binomial references and repeated solver comparisons.",
+          "Constant-volatility puts only; no calibrated market quotes, discrete dividends or live pricing service."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/american-option-engine"
+      },
+      {
+        "label": "Recorded demo",
+        "href": "https://american-option-engine.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/american-option-engine/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/american-option-engine/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/american-option-engine/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/american-option-engine.webp",
+      "alt": "American Option Engine · Generated result figure"
+    },
+    "coverCaption": "Generated result figure."
+  },
+  {
+    "id": "tech-stock-lab",
+    "title": "Tech Stock Lab",
+    "summary": "Cached technology-stock analysis with explicit adjusted-price conventions, drawdown, correlation, and historical tail risk.",
+    "category": "Data Science",
+    "role": "Independent educational study",
+    "stack": [
+      "Python",
+      "pandas",
+      "NumPy"
+    ],
+    "problem": "Comparing tech stocks requires consistent historical price adjustments and a clear definition of risk.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built data validation, snapshot caching and browser calculations for returns, volatility, drawdown and correlations."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "Fixed hash-verified adjusted-price snapshots drive browser-local calculations. This keeps periods and comparison inputs reproducible without a live feed."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Four fixed snapshot series with source hashes and no missing-data fill.",
+          "Historical snapshot estimates, not stock recommendations or predictive trading results."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/tech-stock-lab"
+      },
+      {
+        "label": "Live app",
+        "href": "https://tech-stock-lab.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/tech-stock-lab/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/tech-stock-lab/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/tech-stock-lab/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/tech-stock-lab.webp",
+      "alt": "Tech Stock Lab · Generated result figure"
+    },
+    "coverCaption": "Generated result figure."
+  },
+  {
+    "id": "disclosure-radar",
+    "title": "Disclosure Radar",
+    "summary": "Source-aware institutional and insider disclosure research with explicit reporting dates and comparable return groups.",
+    "category": "Quant",
+    "role": "Original implementation",
+    "stack": [
+      "Python",
+      "SQLite",
+      "JavaScript"
+    ],
+    "problem": "Public filings reveal holdings with reporting delays and inconsistent dates, making straightforward comparisons misleading.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built source ingestion, normalized holdings, evidence links and an interface for inspecting reporting lag."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "A SQLite ingestion pipeline preserves the original reporting and publication dates. These dates matter when a filing reveals holdings after the transaction period."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Sourced partial excerpts; disclosure delays and missing dates remain visible.",
+          "Delayed and partial public disclosures; no inferred real-time trades or verified personal profits."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/disclosure-radar"
+      },
+      {
+        "label": "Recorded demo",
+        "href": "https://disclosure-radar.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/disclosure-radar/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/disclosure-radar/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/disclosure-radar/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/disclosure-radar.webp",
+      "alt": "Disclosure Radar · Generated result figure"
+    },
+    "coverCaption": "Generated result figure."
+  },
+  {
+    "id": "mars-rover-terrain-segmentation",
+    "title": "MarsTerrain",
+    "summary": "Browser-local terrain segmentation with a frozen ONNX model, mask overlays, and source-aware expert evaluation.",
+    "category": "Data Science",
+    "role": "Original implementation",
+    "stack": [
+      "PyTorch",
+      "ONNX",
+      "React",
+      "TypeScript"
+    ],
+    "problem": "Terrain imagery needs pixel-level labels that a reviewer can inspect alongside model predictions.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built the segmentation training and identity audit, evaluated against available expert labels, exported the model to ONNX and integrated browser inference."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "A frozen ONNX model runs in the browser. The pipeline keeps export parity and source-aware evaluation visible so the demo can be tied back to the trained model."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Documented identity audit, expert-label evaluation and ONNX/browser parity.",
+          "Research model; imagery credited to NASA/JPL-Caltech and AI4Mars."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/Mars-Rover-Terrain-Segmentation"
+      },
+      {
+        "label": "Live app",
+        "href": "https://mars-rover-terrain-segmentation.pages.dev"
+      },
+      {
+        "label": "Full case study",
+        "href": "#/projects/mars-terrain"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/Mars-Rover-Terrain-Segmentation/blob/main/docs/architecture.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/Mars-Rover-Terrain-Segmentation/blob/main/docs/portfolio.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/Mars-Rover-Terrain-Segmentation/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/mars-rover-terrain-segmentation.webp",
+      "alt": "MarsTerrain · Actual interface screenshot"
+    },
+    "coverCaption": "Actual interface screenshot. NASA/JPL-Caltech; AI4Mars.",
+    "featured": 3
+  },
+  {
+    "id": "spacecraft-anomaly-project",
+    "title": "MissionGuard",
+    "summary": "Historical NASA telemetry research comparing statistical detectors and LSTM forecasting in a full-stack dashboard.",
+    "category": "Data Science",
+    "role": "Original implementation",
+    "stack": [
+      "Python",
+      "PyTorch",
+      "FastAPI",
+      "React"
+    ],
+    "problem": "Spacecraft telemetry needs anomaly signals that can be compared across statistical and learned methods.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built a telemetry comparison workflow that exposes statistical detector and LSTM results in a dashboard."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "Statistical detectors and an LSTM provide distinct reference behaviors on historical telemetry. The frontend serves a bounded set of runs so model outputs stay inspectable."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Existing telemetry study and model-comparison documentation; no new evaluation in this profile update.",
+          "Historical research, not an operational spacecraft monitoring or safety system."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/Spacecraft-Anomaly-Project"
+      },
+      {
+        "label": "Live app",
+        "href": "https://spacecraft-anomaly-project.pages.dev"
+      },
+      {
+        "label": "Full case study",
+        "href": "#/projects/missionguard"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/Spacecraft-Anomaly-Project/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/Spacecraft-Anomaly-Project/blob/main/README.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/Spacecraft-Anomaly-Project/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/spacecraft-anomaly-project.webp",
+      "alt": "MissionGuard · Actual interface screenshot"
+    },
+    "coverCaption": "Actual interface screenshot."
+  },
+  {
+    "id": "digit-sequence-cnn",
+    "title": "Digit Sequence CNN",
+    "summary": "CPU-trained fixed-slot MNIST sequence recognition with source-image isolation and length-specific evaluation.",
+    "category": "Data Science",
+    "role": "Independent educational study",
+    "stack": [
+      "Python",
+      "PyTorch"
+    ],
+    "problem": "Recognizing several digits in one image requires learning digit identity and sequence position without repeating source images across splits.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built the dataset composition pipeline, trained and evaluated the CNN, and verified browser inference parity."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "Separate original MNIST sources before composing digit strips. A small CNN with fixed-slot heads and an exported browser worker makes evaluation and local inference reproducible."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "97.44% active-digit and 92.60% exact-sequence accuracy on 2,000 synthetic held-out strips.",
+          "Fixed-width synthetic compositions; no unrestricted scene-text or real-world OCR claim."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/digit-sequence-cnn"
+      },
+      {
+        "label": "Live app",
+        "href": "https://digit-sequence-cnn.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/digit-sequence-cnn/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/digit-sequence-cnn/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/digit-sequence-cnn/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/digit-sequence-cnn.webp",
+      "alt": "Digit Sequence CNN · Generated held-out prediction figure"
+    },
+    "coverCaption": "Generated held-out prediction figure."
+  },
+  {
+    "id": "boston-housing-lab",
+    "title": "Boston Housing Lab",
+    "summary": "Historical regression comparing a baseline, decision tree, and random forest with training-only cross-validation.",
+    "category": "Data Science",
+    "role": "Independent educational study",
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "pandas"
+    ],
+    "problem": "A small historical housing dataset illustrates how model complexity and dataset choices affect regression results.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Compared constant, tree and forest models under the same test split and documented feature exclusions and interpretation limits."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "Baseline, decision tree and forest share the same untouched test split. Train-fold preprocessing and model selection keep comparison leakage visible."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Single declared holdout and documented historical-data/proxy limitations.",
+          "Retired, biased and top-coded historical dataset; teaching only, not a housing decision service."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/boston-housing-lab"
+      },
+      {
+        "label": "Live app",
+        "href": "https://boston-housing-lab.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/boston-housing-lab/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/boston-housing-lab/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/boston-housing-lab/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/boston-housing-lab.webp",
+      "alt": "Boston Housing Lab · Generated result figure"
+    },
+    "coverCaption": "Generated result figure."
+  },
+  {
+    "id": "cross-language-search",
+    "title": "Cross-language Search",
+    "summary": "German-to-English BM25 retrieval with sparse IBM1 translation alignment and held-out relevance measurements.",
+    "category": "Data Science",
+    "role": "Independent educational study",
+    "stack": [
+      "Python",
+      "NumPy"
+    ],
+    "problem": "A German query may miss relevant English articles when the terms do not share the same surface form.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built lexical retrieval, sparse translation expansion and held-out relevance evaluation, with a browser implementation of the indexed search."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "An inverted index provides BM25 retrieval, and sparse translation alignment expands German queries into English. The lexical baseline makes the relevance and latency cost measurable."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "100 held-out queries; translation-expansion relevance and latency tradeoffs.",
+          "Historical benchmark, long queries and modest sample; no state-of-the-art multilingual-search claim."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/cross-language-search"
+      },
+      {
+        "label": "Live app",
+        "href": "https://cross-language-search.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/cross-language-search/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/cross-language-search/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/cross-language-search/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/cross-language-search.webp",
+      "alt": "Cross-language Search · Generated retrieval evaluation figure"
+    },
+    "coverCaption": "Generated retrieval evaluation figure."
+  },
+  {
+    "id": "disaster-message-lab",
+    "title": "Disaster Message Lab",
+    "summary": "Duplicate-aware ETL and multilabel TF-IDF classification with validation thresholds and explicit label coverage.",
+    "category": "Data Science",
+    "role": "Independent educational study",
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "SQLite"
+    ],
+    "problem": "One emergency message may belong to multiple categories, and rare labels are difficult to learn reliably.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built duplicate-aware ingestion, TF-IDF models, supported-label checks and independent test metrics."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "Group duplicate messages before splitting, then compare multilabel TF-IDF classifiers. Track supported labels explicitly so rare classes are visible in the metrics."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "35 supported labels; held-out micro F1 0.6691 and macro F1 0.4690.",
+          "English translated corpus and unsupported-label limits; no source copied from the unlicensed linked upstream repo."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/disaster-message-lab"
+      },
+      {
+        "label": "Live app",
+        "href": "https://disaster-message-lab.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/disaster-message-lab/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/disaster-message-lab/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/disaster-message-lab/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/disaster-message-lab.webp",
+      "alt": "Disaster Message Lab · Generated result figure"
+    },
+    "coverCaption": "Generated result figure."
+  },
+  {
+    "id": "sentinel-workbench",
+    "title": "Sentinel Workbench",
+    "summary": "A local report, baseline and evidence-review workspace extending the MIT-licensed PortunusMCP Sentinel scanner.",
+    "category": "Software Engineering",
+    "role": "Attributed fork extension",
+    "stack": [
+      "Python",
+      "SQLite",
+      "JavaScript"
+    ],
+    "problem": "A scanner report needs a way to track review decisions and compare later runs to a baseline.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Extended the upstream Sentinel project with a local review workflow, notes, baseline comparison and evidence export."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "A local review layer surrounds the upstream scanner with baselines, review notes and evidence export. The workbench is the contribution, and scanner ownership stays with upstream."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Contribution is the local workbench; original scanner ownership remains upstream.",
+          "MIT fork by Malik Bashaar Javaid and contributors; profile documents only the local extension."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/sentinel-workbench"
+      },
+      {
+        "label": "Recorded demo",
+        "href": "https://sentinel-workbench-3ey.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/sentinel-workbench/blob/main/workbench/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/sentinel-workbench/blob/main/workbench/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/sentinel-workbench/blob/main/workbench/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/sentinel-workbench.webp",
+      "alt": "Sentinel Workbench · Generated result figure"
+    },
+    "coverCaption": "Generated result figure."
+  },
+  {
+    "id": "echo-canvas-lab",
+    "title": "Echo Canvas Lab",
+    "summary": "A local spatial-audio workbench with deterministic geometry, doorway routing, and revision-safe WebAudio controls.",
+    "category": "Software Engineering",
+    "role": "Independent educational recreation",
+    "stack": [
+      "JavaScript",
+      "Web Audio",
+      "Web Workers"
+    ],
+    "problem": "People experimenting with spatial audio need a way to manipulate geometry and hear the corresponding output.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built an independent spatial audio editor with local geometry, revision-aware processing, and playback cleanup."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "Geometry and audio state remain local. Revision-aware workers keep older spatial jobs from replacing the current edit, and audio context cleanup keeps playback state consistent."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Original code inspired by Kevin Yang; geometry and audio lifecycle checks.",
+          "Inspired by Kevin Yang; no verified upstream source or original award ownership claimed."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/echo-canvas-lab"
+      },
+      {
+        "label": "Live app",
+        "href": "https://echo-canvas-lab.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/echo-canvas-lab/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/echo-canvas-lab/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/echo-canvas-lab/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/echo-canvas-lab.webp",
+      "alt": "Echo Canvas Lab · Generated result figure"
+    },
+    "coverCaption": "Generated result figure."
+  },
+  {
+    "id": "crossbeam-review",
+    "title": "CrossBeam Review",
+    "summary": "Evidence-linked local correction review with source-page quotes, human gates, and draft response exports.",
+    "category": "Software Engineering",
+    "role": "Attributed fork extension",
+    "stack": [
+      "Python",
+      "SQLite",
+      "PDF",
+      "JavaScript"
+    ],
+    "problem": "Reviewing a correction requires a reliable link to the cited source page and revision history.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Extended the original project with a local evidence review flow, source quotations, human approval gates and draft exports."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "Immutable source pages, linked quotations and explicit review state make later revisions inspectable. The project extends Mike Brown’s original CrossBeam workflow."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Contribution is the local review workflow; Mike Brown owns the original CrossBeam work.",
+          "MIT fork extension of Mike Brown’s CrossBeam; examples are fictional and exports remain drafts."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/crossbeam-review"
+      },
+      {
+        "label": "Recorded demo",
+        "href": "https://crossbeam-review.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/crossbeam-review/blob/main/local_review/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/crossbeam-review/blob/main/local_review/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/crossbeam-review/blob/main/local_review/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/crossbeam-review.webp",
+      "alt": "CrossBeam Review · Generated result figure"
+    },
+    "coverCaption": "Generated result figure."
+  },
+  {
+    "id": "tcp-http-server",
+    "title": "Raw TCP HTTP Server",
+    "summary": "Raw TCP HTTP/1.1 server with a bounded pthread pool and handwritten LZ77, fixed-Huffman DEFLATE, and gzip framing.",
+    "category": "Software Engineering",
+    "role": "Original implementation",
+    "stack": [
+      "C11",
+      "POSIX",
+      "pthreads"
+    ],
+    "problem": "A TCP connection can deliver partial requests or multiple requests together, so socket reads cannot stand in for HTTP message boundaries.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Implemented the socket server, parser, keep-alive, worker pool, gzip encoder and portable browser lab."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "A bounded C parser handles incremental streams and persistent connections. A pthread worker pool serves sockets, and the browser lab compiles parser and gzip code to WebAssembly."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Five real-socket tests; independent gzip decoding and compression checks; fragmented bodies, pipelining and concurrent clients. Actual Chrome interaction checks, mobile screenshots and source/artifact hashes are linked in the repository.",
+          "HTTP/1.1 subset, no TLS or chunked request decoding; bounded 1 KiB compressor match window."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/tcp-http-server"
+      },
+      {
+        "label": "Browser lab",
+        "href": "https://tcp-http-server.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/tcp-http-server/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/tcp-http-server/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/tcp-http-server/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/tcp-http-server.webp",
+      "alt": "Raw TCP HTTP Server · Actual Chrome screenshot of the C/WebAssembly lab"
+    },
+    "coverCaption": "Actual Chrome screenshot of the C/WebAssembly lab."
+  },
+  {
+    "id": "resp-cache",
+    "title": "RESP Cache",
+    "summary": "Toy Redis-style string cache with incremental RESP2, a non-blocking poll loop, pipelining and monotonic key expirations.",
+    "category": "Software Engineering",
+    "role": "Original implementation",
+    "stack": [
+      "C11",
+      "POSIX",
+      "poll"
+    ],
+    "problem": "A network cache needs to handle split binary commands, slow clients and expired keys without blocking other clients.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Implemented RESP2 framing, nonblocking socket polling, bounded input and output, expiration and a browser lab."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "Nonblocking poll and bounded RESP parsing serve multiple clients. Monotonic expiration and per-client limits handle idle keys and slow connections."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Five real-socket tests cover binary frames, half-close, expirations and 80 sessions across 24 client threads alongside a slow reader. Actual Chrome interaction checks, mobile screenshots and source/artifact hashes are linked in the repository.",
+          "Bounded in-memory RESP2 command subset; no persistence, replication, authentication or full Redis compatibility."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/resp-cache"
+      },
+      {
+        "label": "Browser lab",
+        "href": "https://resp-cache.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/resp-cache/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/resp-cache/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/resp-cache/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/resp-cache.webp",
+      "alt": "RESP Cache · Actual Chrome screenshot of the C/WebAssembly lab"
+    },
+    "coverCaption": "Actual Chrome screenshot of the C/WebAssembly lab."
+  },
+  {
+    "id": "unix-shell",
+    "title": "Mini Unix Shell",
+    "summary": "Quote-aware Unix shell with fork/exec pipelines, ordered file-descriptor redirection and parent-state builtins.",
+    "category": "Software Engineering",
+    "role": "Original implementation",
+    "stack": [
+      "C11",
+      "POSIX",
+      "Unix"
+    ],
+    "problem": "A command shell must preserve argument boundaries and connect subprocesses to pipes and files in the right order.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Implemented parsing, fork and exec, redirections, pipelines, stateful built-ins and a parser lab."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "Token parsing builds a process plan with explicit redirection order. Pipes are wired and all stages start before waiting, which avoids the sequential pipeline deadlock."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Seven real-process tests include a 30,000-line pipeline, quoting, redirections, builtin state and exit statuses. Actual Chrome interaction checks, mobile screenshots and source/artifact hashes are linked in the repository.",
+          "Small grammar; no expansions, background jobs, job control or full POSIX-shell conformance."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/unix-shell"
+      },
+      {
+        "label": "Browser lab",
+        "href": "https://unix-shell.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/unix-shell/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/unix-shell/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/unix-shell/blob/main/docs/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/unix-shell.webp",
+      "alt": "Mini Unix Shell · Actual Chrome screenshot of the C/WebAssembly lab"
+    },
+    "coverCaption": "Actual Chrome screenshot of the C/WebAssembly lab."
+  },
+  {
+    "id": "gridcrosswalk",
+    "title": "GridCrosswalk",
+    "summary": "Evidence-backed retrieval for mapping historical FERC Form 1 utility filing rows to modern XBRL concepts.",
+    "category": "Software Engineering",
+    "role": "Original implementation",
+    "stack": [
+      "Python",
+      "SQLite FTS5",
+      "MCP"
+    ],
+    "problem": "Historical FERC utility filing rows use labels and account references that must be reconciled to modern XBRL concepts.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built pinned ingestion, hybrid lexical ranking, evidence replay, an MCP interface and an evaluation that separates answer labels from serving."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "Immutable SQLite snapshots, FTS5, character trigrams and contextual reranking produce replayable evidence packets. Independent labels stay outside serving to preserve benchmark integrity."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "91.1% Recall@1 on 360 judged family-held-out rows versus 87.2% for Jaccard and 86.9% for BM25. Equal weighting of distinct labels yielded 88.2% hybrid Recall@1.",
+          "A single schedule family supplied 316 of the 360 judged rows. Independently labeled no-match cases are unavailable."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/gridcrosswalk"
+      },
+      {
+        "label": "Recorded demo",
+        "href": "https://gridcrosswalk.pages.dev"
+      },
+      {
+        "label": "Architecture",
+        "href": "https://github.com/victorhuii/gridcrosswalk/blob/main/ARCHITECTURE.md"
+      },
+      {
+        "label": "Portfolio evidence",
+        "href": "https://github.com/victorhuii/gridcrosswalk/blob/main/docs/PORTFOLIO.md"
+      },
+      {
+        "label": "Setup and hosting",
+        "href": "https://github.com/victorhuii/gridcrosswalk/blob/main/DEPLOYMENT.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/gridcrosswalk.webp",
+      "alt": "GridCrosswalk · Actual recorded walkthrough screenshot"
+    },
+    "coverCaption": "Actual recorded walkthrough screenshot.",
+    "featured": 2,
+    "gallery": [
+      {
+        "image": "/projects/catalog/gridcrosswalk-mobile.webp",
+        "alt": "GridCrosswalk mobile interface",
+        "caption": "Recorded walkthrough on a mobile viewport."
+      }
+    ]
+  }
+]

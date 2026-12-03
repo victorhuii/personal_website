@@ -43,7 +43,7 @@ export const NAV_LINKS = ["Hi!", "Experience", "Community", "Philosophy", "Shelf
 // Current roles first, then most recent end date; dates come from the resumes.
 export const EXPERIENCE = [
   {
-    company: "Berkeley Division of Undergraduate Education", website: "https://ue.berkeley.edu/", role: "Lead Data Analyst", period: "Jan 2026 – Present", location: "Berkeley, CA",
+    company: "Berkeley Division of Undergraduate Education", website: "https://ue.berkeley.edu/", role: "Lead Data Analyst", period: "Jan 2026 – Present", workCategory: "Data Science", location: "Berkeley, CA",
     logo: "/companies/berkeley.svg", logoBackground: "#003262",
     summary: "Building dashboards and validating student data for decisions across 7+ campus departments.",
     highlights: [
@@ -59,7 +59,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "Berkeley Seismological Laboratory", website: "https://seismo.berkeley.edu/", role: "Data Science Researcher", period: "May 2026 – Sep 2026", location: "Berkeley, CA",
+    company: "Berkeley Seismological Laboratory", website: "https://seismo.berkeley.edu/", role: "Data Science Researcher", period: "May 2026 – Sep 2026", workCategory: "Data Science", location: "Berkeley, CA",
     logo: "/companies/berkeley.svg", logoBackground: "#003262",
     summary: "Processing seismic waveforms and analyzing velocity changes across California.",
     highlights: [
@@ -74,7 +74,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "VRChat", website: "https://hello.vrchat.com/", role: "Software Developer · Contract", period: "Jan 2026 – May 2026", location: "Berkeley, CA",
+    company: "VRChat", website: "https://hello.vrchat.com/", role: "Software Developer · Contract", period: "Jan 2026 – May 2026", workCategory: "Software Engineering", location: "Berkeley, CA",
     logo: "/companies/vrchat.webp", logoBackground: "#f4f5f6",
     summary: "Built session-tracking services, engagement pipelines, and live monitoring for VRChat worlds.",
     highlights: [
@@ -89,7 +89,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "Certis Oncology", website: "https://www.certisoncology.com/", role: "Software Developer · PM & Tech Lead · Contract", period: "Aug 2025 – Jan 2026", location: "Berkeley, CA",
+    company: "Certis Oncology", website: "https://www.certisoncology.com/", role: "Software Developer · PM & Tech Lead · Contract", period: "Aug 2025 – Jan 2026", workCategory: "Software Engineering", location: "Berkeley, CA",
     logo: "/companies/certis-oncology.svg", logoBackground: "#102d46",
     summary: "Led 13 engineers and designers building natural-language analysis tools for cancer researchers.",
     highlights: [
@@ -105,7 +105,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "BLCK UNICRN", website: "https://blckunicrn.com/", role: "Machine Learning Researcher", period: "Jan 2025 – Jun 2025", location: "Berkeley, CA",
+    company: "BLCK UNICRN", website: "https://blckunicrn.com/", role: "Machine Learning Researcher", period: "Jan 2025 – Jun 2025", workCategory: "Data Science", location: "Berkeley, CA",
     logo: "/companies/blck-unicrn.svg", logoBackground: "#17151f",
     summary: "Segmented customer behavior and built models for subscription and lifetime-value prediction.",
     highlights: [
@@ -121,7 +121,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "Recidiviz", website: "https://www.recidiviz.org/", role: "Software Developer · Contract", period: "Jan 2025 – May 2025", location: "Berkeley, CA",
+    company: "Recidiviz", website: "https://www.recidiviz.org/", role: "Software Developer · Contract", period: "Jan 2025 – May 2025", workCategory: "Software Engineering", location: "Berkeley, CA",
     logo: "/companies/recidiviz.webp", logoBackground: "#fff",
     summary: "Built AI-assisted SMS check-ins and review tools that reduced manual drafting and follow-up delays.",
     highlights: [
@@ -137,7 +137,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "Lafayette Square", website: "https://www.lafayettesquare.com/", role: "Software Developer · Contract", period: "Jan 2025 – May 2025", location: "Berkeley, CA",
+    company: "Lafayette Square", website: "https://www.lafayettesquare.com/", role: "Software Developer · Contract", period: "Jan 2025 – May 2025", workCategory: "Software Engineering", location: "Berkeley, CA",
     logo: "/companies/lafayette-square.svg", logoBackground: "#eef3ee",
     summary: "Built economic-data APIs and customizable reports for investment teams serving 20+ clients.",
     highlights: [
@@ -151,7 +151,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "PayPal", website: "https://www.paypal.com/", role: "Software Developer · Contract", period: "Sep 2024 – Dec 2024", location: "Berkeley, CA",
+    company: "PayPal", website: "https://www.paypal.com/", role: "Software Developer · Contract", period: "Sep 2024 – Dec 2024", workCategory: "Software Engineering", location: "Berkeley, CA",
     logo: "/companies/paypal.webp", logoBackground: "#f0f6ff",
     summary: "Built PRD analytics, multi-agent reviews, and contextual engineering-progress summaries.",
     highlights: [
@@ -167,7 +167,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    company: "Mindful Quality", website: "https://www.mindfulquality.com/", role: "Machine Learning Engineer Intern", period: "May 2024 – Sep 2024", location: "Berkeley, CA",
+    company: "Mindful Quality", website: "https://www.mindfulquality.com/", role: "Machine Learning Engineer Intern", period: "May 2024 – Sep 2024", workCategory: "Data Science", location: "Berkeley, CA",
     logo: "/companies/mindful-quality.svg", logoBackground: "#fff",
     summary: "Fine-tuned language models for pharmaceutical document classification and report generation.",
     highlights: [

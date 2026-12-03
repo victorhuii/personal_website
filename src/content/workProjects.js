@@ -13,6 +13,7 @@ export const COMPANY_WORK = EXPERIENCE.map(experience => ({
   title: experience.company,
   website: experience.website,
   year: experience.period,
+  category: experience.workCategory,
   role: experience.role,
   location: experience.location,
   focus: WORK_EXPERIENCE_DETAILS[experience.company]?.focus,

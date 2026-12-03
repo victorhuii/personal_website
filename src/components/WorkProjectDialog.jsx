@@ -50,7 +50,9 @@ export default function WorkProjectDialog({ project, projects, triggerRef, onSel
     const bounds = dialogRef.current.getBoundingClientRect();
     return event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom;
   };
-  const related = projects.filter(item => item.id !== project.id).slice(0, 2);
+  const others = projects.filter(item => item.id !== project.id);
+  const related = [...others.filter(item => item.category === project.category),
+    ...others.filter(item => item.category !== project.category)].slice(0, 2);
   const links = (project.links || []).filter(link => link.href);
 
   return createPortal(
@@ -80,15 +82,15 @@ export default function WorkProjectDialog({ project, projects, triggerRef, onSel
         <article ref={bodyRef} className={`work-dialog-body${project.kind === "experience" ? " work-experience-detail" : ""}`} key={project.id}>
           {project.logo ? <div className="work-project-mark work-project-company-logo" style={{ background: project.logoBackground }}>
             <img src={project.logo} alt="" />
-          </div> : <div className="work-project-mark" aria-hidden="true">{project.mark || project.title[0]}</div>}
+          </div> : project.mark && <div className="work-project-mark" aria-hidden="true">{project.mark}</div>}
           <h2 id={`work-title-${project.id}`} className={`work-project-title${project.website ? " has-website" : ""}`}>{project.title}</h2>
           {project.website && <a className="work-project-website" href={project.website} target="_blank" rel="noopener noreferrer">
             {new URL(project.website).hostname.replace(/^www\./, "")}<span aria-hidden="true"> ↗</span>
           </a>}
           {project.template && <p className="work-template-label">Project template — replace with your own work</p>}
-          <dl className={`work-project-meta${project.kind === "experience" ? " work-experience-meta" : ""}`}>
-            <div><dt>Dates</dt><dd>{project.year || "—"}</dd></div>
-            <div><dt>Role</dt><dd>{project.role}</dd></div>
+          <dl className={`work-project-meta${project.kind === "experience" ? " work-experience-meta" : " work-portfolio-meta"}`}>
+            {project.year && <div><dt>Dates</dt><dd>{project.year}</dd></div>}
+            <div><dt>{project.kind === "experience" ? "Role" : "Implementation"}</dt><dd>{project.role}</dd></div>
             {project.kind === "experience" ? <>
               {project.location && <div><dt>Location</dt><dd>{project.location}</dd></div>}
             </> : <>
@@ -97,12 +99,13 @@ export default function WorkProjectDialog({ project, projects, triggerRef, onSel
             </>}
           </dl>
           {links.length > 0 && <nav className="work-project-links" aria-label="Project resources">
-            {links.map(link => <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true"> ↗</span></a>)}
+            {links.map(link => <a key={link.label} href={link.href} target={link.href.startsWith("#") ? undefined : "_blank"} rel={link.href.startsWith("#") ? undefined : "noopener noreferrer"}>{link.label}<span aria-hidden="true"> {link.href.startsWith("#") ? "→" : "↗"}</span></a>)}
           </nav>}
-          {project.kind === "experience" ? <header className="work-experience-intro"><h3>{project.focus}</h3><p>{project.summary}</p></header> : <div className="work-project-hero"><WorkCover project={project} priority /></div>}
+          {project.kind === "experience" && <header className="work-experience-intro"><h3>{project.focus}</h3><p>{project.summary}</p></header>}
           <section className="work-detail-split">
-            <div><h3 className="work-section-heading">{project.overviewLabel || "The problem"}</h3>{project.kind !== "experience" && <p>{project.problem}</p>}</div>
+            <h3 className="work-section-heading">{project.overviewLabel || "The problem"}</h3>
             <div className="work-prose">
+              {project.kind !== "experience" && project.problem && <p>{project.problem}</p>}
               {(project.overview || []).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
               {project.overviewBullets?.length > 0 && <ul>{project.overviewBullets.map((bullet, index) => <li key={bullet} style={{ "--row-index": index }}>{bullet}</li>)}</ul>}
             </div>
@@ -115,6 +118,8 @@ export default function WorkProjectDialog({ project, projects, triggerRef, onSel
             </div>
           </section>)}
           {project.tools?.length > 0 && <section className="work-detail-split work-detail-section"><div><h3 className="work-section-heading">Skills & tools</h3></div><ul className="work-experience-tools" aria-label="Skills and tools">{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul></section>}
+          {project.kind !== "experience" && <figure className="work-project-hero"><WorkCover project={project} priority />
+            {project.coverCaption && <figcaption>{project.coverCaption}</figcaption>}</figure>}
           {project.gallery?.length > 0 && <section className="work-gallery">
             <p className="work-eyebrow">Screenshots & demo</p>
             {project.gallery.map((item, index) => <figure className="work-gallery-item" key={index}>
@@ -125,7 +130,7 @@ export default function WorkProjectDialog({ project, projects, triggerRef, onSel
             </figure>)}
           </section>}
           {related.length > 0 && <section className="work-related">
-            <p className="work-eyebrow">More work</p>
+            <p className="work-eyebrow">{project.kind === "experience" ? "More work" : "More projects"}</p>
             <div className="work-related-grid">{related.map(item => <button type="button" className="work-related-card" key={item.id} disabled={closing} onClick={() => transitionProject(() => onSelect(item))}>
               <div className="work-card-frame"><WorkCover project={item} /></div>
               <span>{item.title}<span className="work-related-year">{item.template ? " · Template" : item.year ? ` · ${item.year}` : ""}</span></span>
