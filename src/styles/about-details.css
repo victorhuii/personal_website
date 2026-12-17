@@ -88,11 +88,6 @@
 .photo-greeting path { stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 
 .about-extras {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 12px 24px;
   margin-top: 22px;
 }
 .recruiter-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin-bottom: 17px; color: #52525b; font-size: 15px; font-weight: 500; }
@@ -100,31 +95,6 @@
 .recruiter-link-separator { margin-inline: 13px; color: #a1a1aa; }
 .recruiter-links a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .recruiter-links a:hover, .recruiter-links a:focus-visible { color: #27272a; text-decoration: underline; }
-
-.about-cat { position: relative; width: 138px; flex: 0 0 138px; margin-left: auto; text-align: center; color: #71717a; }
-.about-cat-button { display: block; width: 138px; min-height: 83px; padding: 0; border: 0; border-radius: 12px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.about-cat-button svg { display: block; width: 138px; height: 83px; overflow: visible; }
-.about-cat-button:hover .cat-ear { fill: #c4c9d0; }
-.about-cat-response { display: block; height: 22px; font: 400 12px/1.6 var(--font, system-ui, sans-serif); }
-.about-cat-hint { display: block; margin-top: -7px; font: 400 12px/1.5 var(--font, system-ui, sans-serif); }
-.cat-fur { fill: #b5bac2; stroke: #525862; stroke-width: 1.65; stroke-linejoin: round; }
-.cat-line { stroke: #525862; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.cat-ear { fill: #d0d4da; transition: fill 180ms ease; }
-.cat-nose { fill: #6b7280; }
-.cat-tail-outline { stroke: #525862; stroke-width: 9; stroke-linecap: round; }
-.cat-tail-fill { stroke: #b5bac2; stroke-width: 5.8; stroke-linecap: round; }
-.cat-soft-patch { fill: #d4d7dd; }
-.cat-eyes { fill: #414852; }
-.cat-eye-shine { fill: #f8fafc; }
-.cat-tabby-lines { stroke: #969da7; stroke-width: 2; stroke-linecap: round; }
-.cat-purr-lines { stroke: #9298a2; stroke-width: 1.5; stroke-linecap: round; }
-.is-purring .cat-pet-motion { animation: aboutCatPet 420ms ease-out; transform-origin: 90px 86px; }
-.is-purring .cat-tail { animation: aboutCatTail 650ms ease-in-out 2; transform-origin: 127px 66px; }
-.is-purring .cat-purr-lines { animation: aboutCatPurr 1100ms ease-out both; }
-
-@keyframes aboutCatPet { 50% { transform: translateY(2px) scaleY(.97); } }
-@keyframes aboutCatTail { 50% { transform: rotate(-8deg); } }
-@keyframes aboutCatPurr { from { opacity: 0; transform: translateY(3px); } 25% { opacity: 1; } to { opacity: 0; transform: translateY(-5px); } }
 
 /* At smaller widths, keep the note in the photo column instead of the sidebar. */
 @media (max-width: 1150px) {
@@ -149,6 +119,3 @@
 }
 @keyframes aboutHeaderMistEnter { from { opacity: 0; } to { opacity: 1; } }
 @keyframes aboutDetailsEnter { from { opacity: 0; visibility: hidden; transform: translateY(20px); } to { opacity: 1; visibility: visible; transform: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .is-purring .cat-pet-motion, .is-purring .cat-tail, .is-purring .cat-purr-lines { animation: none; }
-}

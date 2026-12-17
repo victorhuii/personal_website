@@ -39,7 +39,7 @@
 .project-screenshot img { display: block; width: 100%; height: auto; }
 .project-screenshot figcaption, .project-architecture figcaption { margin-top: 13px; max-width: 90ch; color: var(--zinc-500); font-size: 13px; line-height: 1.6; }
 .project-image-hint { display: block; margin-top: 3px; font-size: 12px; }
-.project-study-nav { position: sticky; top: 0; z-index: 20; display: flex; gap: 8px 24px; align-items: center; margin-top: 38px; padding-block: 12px; overflow-x: auto; background: #fff; border-block: 1px solid var(--zinc-100); }
+.project-study-nav { position: sticky; top: 0; z-index: 20; display: flex; gap: 8px 24px; align-items: center; margin-top: 38px; padding-block: 12px; overflow-x: auto; background: var(--paper-grain) var(--paper-color); border-block: 1px solid var(--zinc-100); }
 .project-study-nav button { flex: none; min-height: 36px; padding: 5px 0; border: 0; background: transparent; color: var(--zinc-600); font-size: 14px; cursor: pointer; }
 .project-study-nav button:hover, .project-study-nav button:focus-visible { color: var(--brown-600); }
 .project-study-section { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.8fr); gap: 24px 56px; padding-block: 56px; border-bottom: 1px solid var(--zinc-100); scroll-margin-top: 76px; }
