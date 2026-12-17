@@ -5,13 +5,7 @@ import "../styles/about-details.css";
 // Change this to update both the visible hint and accessible button label.
 const CAT_NAME = "Luna";
 
-// Fill in your real destinations. Unconfigured labels remain plain text.
-// Resume labels and paths can be edited in siteContent.js.
-const RECRUITER_LINKS = [
-  ...SITE.resumes,
-  { label: "GitHub", href: "" },
-  { label: "LinkedIn", href: "" },
-];
+const RECRUITER_LINKS = [...SITE.resumes, ...SITE.profiles];
 
 export function PhotoGreeting() {
   return (

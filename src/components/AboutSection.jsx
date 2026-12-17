@@ -14,6 +14,7 @@ export default function AboutSection() {
       <div className="about-copy">
         <div className="about-name-heading" data-cursor-reveal="text">
           <h2>{SITE.about.heading}</h2>
+          <span className="about-chinese-name" lang="zh">{SITE.about.chineseName}</span>
         </div>
         <div className="about-meta">
           <span data-cursor-reveal="text">

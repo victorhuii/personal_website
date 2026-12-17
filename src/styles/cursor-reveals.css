@@ -7,7 +7,6 @@
 .portfolio-agent-press { position: absolute; top: -5.5px; left: -4.75px; width: 14px; height: 14px; border: 1px solid currentColor; border-radius: 50%; corner-shape: round; opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   :is(.portfolio-page, .about-cursor-page, [data-cursor-root]) [data-cursor-reveal]:not([data-cursor-revealed="true"]) { opacity: 0; visibility: hidden; }
-  .site-heading[data-cursor-root] .header-origin,
   .site-heading[data-cursor-root] .top-links > * { animation: none; }
 }
 

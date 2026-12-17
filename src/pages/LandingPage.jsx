@@ -810,7 +810,7 @@ export default function LandingPage() {
             aria-label="Main navigation"
           >
 
-            {TOP_PAGES.map(label => <a key={label} href={`#/${label.toLowerCase()}`}>{label.toUpperCase()}</a>)}
+            {TOP_PAGES.map(label => <a key={label} href={`#/${label.toLowerCase()}`}>{label === "Portfolio" ? "PHOTOGRAPHY" : label.toUpperCase()}</a>)}
 
           </nav>
 

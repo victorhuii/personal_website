@@ -13,6 +13,10 @@ export const SITE = {
     { label: "SWE Resume", href: "/resumes/victor-resume-swe.pdf" },
     { label: "Data Science Resume", href: "/resumes/victor-resume-data-science.pdf" },
   ],
+  profiles: [
+    { label: "GitHub", href: "https://github.com/victorhuii" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/victorhui94/" },
+  ],
   intro: {
     eyebrow: "Independent designer & maker",
     artworkCaption: "Change painting ↻",

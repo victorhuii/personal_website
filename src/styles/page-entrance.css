@@ -44,7 +44,6 @@
   .landing-nav > *,
   .site-heading .identity-mark,
   .site-heading .identity-copy > *,
-  .site-heading .header-origin,
   .site-heading .top-links > * {
     animation: pageEntranceDown var(--entrance-duration) var(--entrance-easing) 100ms backwards;
   }
@@ -59,10 +58,9 @@
     animation: pageEntranceUp var(--entrance-duration) var(--entrance-easing) 220ms backwards;
   }
 
-  /* Mark → name → tagline → navigation, in 30ms steps. */
+  /* Header identity and navigation entrance. */
   .site-heading .identity-copy > h1 { animation-delay: 130ms; }
   .site-heading .identity-copy > p { animation-delay: 160ms; }
-  .site-heading .header-origin { animation-delay: 190ms; }
   .site-heading .top-links > :nth-child(1) { animation-delay: 190ms; }
   .site-heading .top-links > :nth-child(2) { animation-delay: 220ms; }
   .site-heading .top-links > :nth-child(3) { animation-delay: 250ms; }

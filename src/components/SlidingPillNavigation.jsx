@@ -80,13 +80,13 @@ export default function SlidingPillNavigation({ page }) {
 
   useLayoutEffect(() => { moveRef.current(true); }, [page]);
 
-  return <nav ref={navRef} className="top-links top-links--sliding" aria-label="Main navigation"
+  return <nav ref={navRef} className="compact-nav top-links top-links--sliding" aria-label="Main navigation"
     data-cursor-reveal="text" data-cursor-key="main-navigation">
     <span ref={pillRef} className="navigation-sliding-pill" aria-hidden="true" />
     {TOP_PAGES.map(label => {
       const route = label.toLowerCase();
       return <a key={route} href={`#/${route}`} className={page === route ? "active" : ""}
-        aria-current={page === route ? "page" : undefined}>{label === "Portfolio" ? "Photography" : label}</a>;
+        aria-current={page === route ? "page" : undefined}>{label === "Portfolio" ? "PHOTOGRAPHY" : label.toUpperCase()}</a>;
     })}
   </nav>;
 }
