@@ -1,7 +1,7 @@
 .communities-section { font-family: var(--font); }
 .community-stories { margin-top: 36px; }
-.community-story { padding: 30px 0 68px; border-bottom: 1px solid var(--zinc-100); scroll-margin-top: 100px; }
-.community-story + .community-story { padding-top: 72px; }
+.community-story { padding: 24px 0 48px; border-bottom: 1px solid var(--zinc-100); scroll-margin-top: 100px; }
+.community-story + .community-story { padding-top: 48px; }
 .community-archive { margin-top: 32px; }
 .community-archive > summary { display: flex; align-items: center; gap: 8px; width: fit-content; list-style: none; color: var(--zinc-400); font: 500 18px/1.4 var(--font); cursor: pointer; }
 .community-archive > summary::-webkit-details-marker { display: none; }
@@ -15,13 +15,13 @@
   align-items: center;
   gap: clamp(24px, 5vw, 72px);
 }
-.community-story-identity { display: flex; align-items: center; gap: clamp(18px, 3vw, 34px); min-width: 0; }
+.community-story-identity { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); min-width: 0; }
 .community-story-logo {
   display: grid;
   place-items: center;
-  flex: 0 0 84px;
-  width: 84px;
-  height: 84px;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
   border: 9px solid #f4f4f6;
   border-radius: 50%;
   corner-shape: round;
@@ -33,12 +33,12 @@
   letter-spacing: -.05em;
 }
 .community-story-logo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; corner-shape: round; }
-.community-story-identity h3 { color: var(--zinc-700); font-size: clamp(20px, 1.9vw, 24px); font-weight: 500; line-height: 1.2; letter-spacing: -.025em; }
+.community-story-identity h3 { color: var(--zinc-700); font-size: clamp(19px, 1.6vw, 22px); font-weight: 500; line-height: 1.2; letter-spacing: -.025em; }
 .community-story-heading > p { justify-self: end; width: 100%; max-width: 40ch; color: var(--zinc-400); font-size: clamp(14px, 1.25vw, 16px); line-height: 1.55; }
-.community-instagram { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: 0 0 24px; color: var(--zinc-500); transition: color 200ms ease; }
+.community-instagram { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: 0 0 44px; color: var(--zinc-500); transition: color 200ms ease; }
 .community-instagram:hover, .community-instagram:focus-visible { color: #3f3f46; }
 .community-instagram svg { display: block; width: 20px; height: 20px; }
-.community-social-links { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.community-social-links { display: inline-flex; align-items: center; gap: 0; flex-shrink: 0; }
 
 .community-gallery-controls { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
 .community-gallery-next {
@@ -63,7 +63,7 @@
 
 /* Measured from the reference: one 240×288 portrait, three 288×240
    landscapes. The frame extends outside the photo; captions align to its pixels. */
-.community-polaroids { display: flex; align-items: flex-end; justify-content: center; isolation: isolate; height: 400px; padding: 0 16px; margin-top: 46px; }
+.community-polaroids { display: flex; align-items: flex-end; justify-content: center; isolation: isolate; height: 400px; padding: 0 16px; margin-top: 32px; }
 .communities-section .polaroid-card {
   position: relative;
   flex: 0 0 auto;
@@ -140,7 +140,7 @@
   .communities-section .polaroid-caption { margin-top: 12px; line-height: 20px; }
 }
 @media (max-width: 1023px) {
-  .community-polaroids { flex-direction: column; align-items: center; gap: 40px; height: auto; margin-top: 34px; }
+  .community-polaroids { flex-direction: column; align-items: center; gap: 40px; height: auto; margin-top: 24px; }
   .communities-section .polaroid-card { width: 208px; }
   .communities-section .polaroid-card:nth-child(1) { width: 176px; }
   .communities-section .polaroid-card:nth-child(n) { --offset-y: 0px; --offset-x: 0px; margin-left: 0; }
@@ -157,15 +157,15 @@
 }
 @media (max-width: 520px) {
   .community-stories { margin-top: 22px; }
-  .community-story { padding: 20px 0 40px; }
-  .community-story + .community-story { padding-top: 42px; }
+  .community-story { padding: 20px 0 32px; }
+  .community-story + .community-story { padding-top: 32px; }
   .community-story-identity { gap: 15px; }
   .community-story-logo { flex-basis: 64px; width: 64px; height: 64px; border-width: 7px; font-size: 11px; }
   .community-story-identity h3 { font-size: 20px; }
   .community-instagram { width: 44px; height: 44px; flex-basis: 44px; margin-left: auto; }
 }
 /* Keep community photos uncropped, with frame proportions matching each image. */
-:is(#community-wdb, #community-hackathons, #community-innovative-design, #community-cal-badminton) .community-polaroids { height: auto; padding: 24px 24px 30px; }
+:is(#community-wdb, #community-hackathons, #community-innovative-design, #community-cal-badminton) .community-polaroids { height: auto; padding: 16px 24px 18px; }
 :is(#community-wdb, #community-hackathons, #community-innovative-design, #community-cal-badminton) .polaroid-card:nth-child(n) { width: 240px; flex: 0 1 240px; min-width: 0; }
 #community-wdb .polaroid-card:nth-child(1) { width: 460px; flex-basis: 460px; }
 #community-wdb .polaroid-card:nth-child(3) { width: 340px; flex-basis: 340px; }
@@ -211,4 +211,13 @@
   .community-story-identity h3 { flex: 1 1 140px; min-width: 0; overflow-wrap: anywhere; }
   .community-social-links { margin-left: 76px; }
   .community-polaroids { min-width: 0; }
+}
+
+@media (min-width: 601px) and (max-width: 1023px) {
+  .community-polaroids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; align-items: center; gap: 24px; }
+  .communities-section .polaroid-card:nth-child(n) { max-width: 100%; }
+}
+@media (max-width: 600px) {
+  .community-polaroids { gap: 22px; }
+  .communities-section .polaroid-caption { min-height: 0; }
 }

@@ -5,7 +5,7 @@
 export const PORTFOLIO = {
   title: "The world from my lens.",
   description: "Capturing moments, people, and places along the way.",
-  credit: "A photographic journal by Victor Hui",
+  credit: "Sample photographs",
   heroImage: "/portfolio/lake.jpg",
   heroAlt: "The bow of a wooden boat on a quiet lake surrounded by forest and mountains",
 };

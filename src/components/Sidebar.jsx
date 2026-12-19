@@ -40,7 +40,7 @@ export default function Sidebar({ activeSection, activeShelf, activeCommunity, a
                       onClick={() => onShelfNavigate(collection.id)}
                       tabIndex={activeSection === "Shelf" ? 0 : -1}
                       aria-current={activeSection === "Shelf" && activeShelf === collection.id ? "location" : undefined}>
-                      {collection.label} <span>{collection.items.length}</span>
+                      {collection.label}
                     </button>
                   ))}
                 </div>

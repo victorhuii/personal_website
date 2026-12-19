@@ -22,11 +22,11 @@ function PhotoSpread({ spread, index, total, onSelect }) {
   return <div className="portfolio-spread" role="group" aria-label={`Photo spread ${index + 1} of ${total}`}>
     <div className="portfolio-spread-paper">
       <div className="portfolio-spread-canvas" style={{ "--spread-ratio": spread.ratio }}>
-        {spread.photos.map((photo, photoIndex) => <button type="button" key={photo.id}
+        {spread.photos.map((photo) => <button type="button" key={photo.id}
           className="portfolio-photo" data-photo-id={photo.id} data-category={photo.category}
           style={spreadFrameStyle(spread.desktop[photo.id], spread.mobile[photo.id])}
           onClick={event => onSelect(photo.id, event.currentTarget)} aria-label={`View photograph: ${photo.title}`} aria-haspopup="dialog">
-          <span className="portfolio-photo-placeholder" aria-hidden="true"><span>{String(photoIndex + 1).padStart(2, "0")}</span><span>+</span></span>
+          <span className="portfolio-photo-placeholder" aria-hidden="true"></span>
           <span className="portfolio-photo-image" data-cursor-reveal="image" data-reveal-priority="110"><img
             src={photo.src} alt={photo.alt} loading="lazy" decoding="async" style={{ objectPosition: photo.position ?? "center" }} /></span>
           <span className="portfolio-photo-corners" aria-hidden="true"><i /><i /><i /><i /></span>
@@ -62,7 +62,7 @@ function PortfolioCover({ onExplore, onReady, ready }) {
         <p>{PORTFOLIO.description}</p>
       </div>
     </div>
-    <button type="button" className="portfolio-scroll" onClick={onExplore} aria-label="Explore the photo collection" data-cursor-reveal="text" data-reveal-priority="5"><Arrow /></button>
+    <button type="button" className="portfolio-scroll" onClick={onExplore} aria-label="Explore the photo collection" data-cursor-reveal="text" data-reveal-priority="5">Explore gallery <Arrow /></button>
   </section>;
 }
 
@@ -166,7 +166,6 @@ export default function PortfolioPage() {
 
       <nav className="portfolio-gallery-nav" aria-label="Photo categories" ref={galleryRef}>
         <div className="portfolio-gallery-nav-inner">
-          <a className="portfolio-gallery-signature" href="#/photography" data-cursor-reveal="text">VICTOR HUI<span>PHOTOGRAPHY</span></a>
           <div className="portfolio-categories" data-cursor-reveal="text">
             {PHOTO_CATEGORIES.map(item => <button type="button" key={item.id}
               className={`portfolio-category${category === item.id ? " is-selected" : ""}`}
@@ -180,13 +179,11 @@ export default function PortfolioPage() {
       <section className="portfolio-collection" id="portfolio-collection" tabIndex="-1" aria-labelledby="portfolio-collection-title">
         <div className="portfolio-collection-heading">
           <div className="portfolio-heading-content" data-cursor-reveal="text">
-            <span className="portfolio-eyebrow">A collection of moments</span>
             <h2 id="portfolio-collection-title">{category === "all" ? "Selected photographs" : currentCategory.label}</h2>
           </div>
         </div>
         <div className="portfolio-gallery-inner">
           <div className="portfolio-spread-toolbar" data-cursor-reveal="text" data-cursor-key="spread-controls">
-            <span>Photos in conversation.</span>
             <button type="button" onClick={event => {
               animatePhotoLayout(spreadsRef.current, () => setLayoutSeed(seed => seed + 1));
               pulseConfirmation(event.currentTarget);
@@ -199,7 +196,7 @@ export default function PortfolioPage() {
             {spreads.map((spread, index) => <PhotoSpread key={spread.id} spread={spread} index={index} total={spreads.length}
               onSelect={(id, trigger) => { photoTriggerRef.current = trigger; setSelectedIndex(photos.findIndex(photo => photo.id === id)); }} />)}
           </div>
-          <div className="portfolio-endnote"><span data-cursor-reveal="text">More moments, soon.</span><button type="button" data-cursor-reveal="text" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}>Back to top <span aria-hidden="true">↑</span></button></div>
+          <div className="portfolio-endnote"><a href="/portfolio/sources.json" target="_blank" rel="noopener noreferrer">Sample photo credits ↗</a><button type="button" data-cursor-reveal="text" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}>Back to top <span aria-hidden="true">↑</span></button></div>
         </div>
       </section>
     </main>

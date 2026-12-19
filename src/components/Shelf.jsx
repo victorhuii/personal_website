@@ -19,9 +19,7 @@ export default function ShelfCollection({ collection }) {
   return (
     <div className="shelf-collection" id={`shelf-${collection.id}`} data-kind={collection.id}>
       <div className="shelf-collection-top" data-cursor-reveal="text">
-        <h3 className="shelf-kind selected shelf-collection-label">
-          ★ {collection.label} <span>{collection.items.length}</span>
-        </h3>
+        <h3 className="shelf-collection-label">{collection.label}</h3>
         {collection.sourceLabel && (collection.sourceUrl ?
           <a className="shelf-source" href={collection.sourceUrl} target="_blank" rel="noopener noreferrer">{collection.sourceLabel} ↗</a> :
           <span className="shelf-source">{collection.sourceLabel}</span>)}

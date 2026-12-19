@@ -5,7 +5,7 @@
   flex-direction: column;
   overflow: hidden;
   --intro-ink: #51473f;
-  --intro-muted: #95877b;
+  --intro-muted: #706357;
   background: #fbfaf8;
   color: var(--intro-ink);
   isolation: isolate;
@@ -136,8 +136,8 @@
 .intro-artwork-controls button {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -220,3 +220,5 @@
 @media (max-width: 700px) {
   .intro-topline { width: calc(100% - 32px); padding-top: 17px; }
 }
+
+.intro-artwork-controls .intro-artwork-playback { width: auto; min-width: 44px; padding-inline: 8px; font: 400 13px/1 var(--font); }

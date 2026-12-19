@@ -20,15 +20,16 @@ const PAINTINGS = [
 
 export default function IntroPage({ leaving = false, onEnter }) {
   const [paintingIndex, setPaintingIndex] = useState(0);
+  const [playing, setPlaying] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const signatureFilterId = useId();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!playing) return;
     const timer = window.setTimeout(() => {
       setPaintingIndex((index) => (index + 1) % PAINTINGS.length);
     }, 6500);
     return () => window.clearTimeout(timer);
-  }, [paintingIndex]);
+  }, [paintingIndex, playing]);
 
   function enterSite(event) {
     event.preventDefault();
@@ -42,6 +43,7 @@ export default function IntroPage({ leaving = false, onEnter }) {
 
   return (
     <main id="main-content" tabIndex={-1} className={`intro-page ${leaving ? "intro-page--leaving" : ""}`}>
+      <h1 className="visually-hidden">Photography</h1>
       <header className="intro-topline">
         <CompactNavigation page="portfolio" />
       </header>
@@ -78,6 +80,8 @@ export default function IntroPage({ leaving = false, onEnter }) {
             </span>
           </button>
           <div className="intro-artwork-controls" role="group" aria-label="Painting navigation">
+            <button type="button" className="intro-artwork-playback" onClick={() => setPlaying(value => !value)}
+              aria-label={playing ? "Pause painting rotation" : "Play painting rotation"}>{playing ? "Pause" : "Play"}</button>
             <button type="button" aria-label="Previous painting"
               onClick={() => setPaintingIndex(index => (index - 1 + PAINTINGS.length) % PAINTINGS.length)}>{"<"}</button>
             <button type="button" aria-label="Next painting"

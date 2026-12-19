@@ -1,4 +1,4 @@
-.shelf-collection-label { margin: 0; cursor: default; }
+.shelf-collection-label { margin: 0; color: var(--zinc-700); font-size: 18px; font-weight: 600; }
 .shelf-collection[data-kind="music"] .shelf-cover,
 .shelf-collection[data-kind="movies"] .shelf-cover { border-radius: 3px; }
 .shelf-collection[data-kind="restaurants"] .shelf-cover { border-radius: 3px; background: #f2ece5; }
@@ -10,3 +10,6 @@
 
 .shelf-caption > a { color: inherit; }
 .shelf-caption > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.shelf-source { display: inline-flex; align-items: center; min-height: 44px; color: var(--zinc-500); }
+a.shelf-source, .shelf-caption > a { text-decoration: underline; text-underline-offset: 3px; }
