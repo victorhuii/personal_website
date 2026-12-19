@@ -1,6 +1,5 @@
 import { SITE } from "../content/siteContent";
 import { PhotoGreeting, AboutExtras } from "./AboutDetails";
-import ListeningPlaque from "./ListeningPlaque";
 
 export default function AboutSection() {
   return (
@@ -33,7 +32,6 @@ export default function AboutSection() {
           </>}</p>
         ))}
         <AboutExtras />
-        <ListeningPlaque />
       </div>
     </section>
   );

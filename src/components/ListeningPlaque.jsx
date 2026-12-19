@@ -33,6 +33,7 @@ function Turntable({ track }) {
   );
 }
 
+// Archived from the About page for future use in the photography portfolio.
 export default function ListeningPlaque() {
   const [period, setPeriod] = useState("week");
   const { track } = LISTENING_PREVIEW[period];
