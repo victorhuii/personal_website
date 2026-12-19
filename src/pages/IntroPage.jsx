@@ -41,7 +41,7 @@ export default function IntroPage({ leaving = false, onEnter }) {
   }
 
   return (
-    <main className={`intro-page ${leaving ? "intro-page--leaving" : ""}`}>
+    <main id="main-content" tabIndex={-1} className={`intro-page ${leaving ? "intro-page--leaving" : ""}`}>
       <header className="intro-topline">
         <CompactNavigation page="portfolio" />
       </header>

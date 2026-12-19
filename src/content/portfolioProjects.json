@@ -197,7 +197,7 @@
       "alt": "Exchange Matching Engine · Generated matching demo figure"
     },
     "coverCaption": "Generated matching demo figure.",
-    "featured": 1
+    "featured": 2
   },
   {
     "id": "market-data-replay",
@@ -689,7 +689,7 @@
   {
     "id": "mars-rover-terrain-segmentation",
     "title": "MarsTerrain",
-    "summary": "Browser-local terrain segmentation with a frozen ONNX model, mask overlays, and source-aware expert evaluation.",
+    "summary": "Identifies soil, bedrock, sand and large rocks in Mars rover imagery, with predictions running directly in the browser.",
     "category": "Data Science",
     "role": "Original implementation",
     "stack": [
@@ -751,7 +751,13 @@
       "alt": "MarsTerrain · Actual interface screenshot"
     },
     "coverCaption": "Actual interface screenshot. NASA/JPL-Caltech; AI4Mars.",
-    "featured": 3
+    "featured": 1,
+    "featuredCover": {
+      "image": "/projects/mars-terrain/terrain-result.png",
+      "alt": "Mars rover image alongside a predicted terrain mask and overlay, from the running application."
+    },
+    "featuredResult": "65.8% mean IoU on the frozen expert test",
+    "featuredCredit": "Rover imagery: NASA/JPL-Caltech · AI4Mars"
   },
   {
     "id": "spacecraft-anomaly-project",
@@ -1488,7 +1494,7 @@
       "alt": "GridCrosswalk · Actual recorded walkthrough screenshot"
     },
     "coverCaption": "Actual recorded walkthrough screenshot.",
-    "featured": 2,
+    "featured": 3,
     "gallery": [
       {
         "image": "/projects/catalog/gridcrosswalk-mobile.webp",

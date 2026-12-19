@@ -6,8 +6,8 @@
 .work-intro p { color: #71717a; font-size: 14px; }
 .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
 .work-additional-projects { margin-top: 48px; }
-.work-card { display: flex; flex-direction: column; width: 100%; min-width: 0; border: 0; background: transparent; padding: 0; font: inherit; text-align: left; cursor: pointer; color: #18181b; border-radius: 26px; }
-.work-card-frame { position: relative; width: 100%; border-radius: 26px; overflow: hidden; transition: transform 300ms cubic-bezier(.4, 0, .2, 1); }
+.work-card { display: flex; flex-direction: column; width: 100%; min-width: 0; border: 0; background: transparent; padding: 0; font: inherit; text-align: left; cursor: pointer; color: #18181b; border-radius: var(--r-xl); }
+.work-card-frame { position: relative; width: 100%; border-radius: var(--r-xl); overflow: hidden; transition: transform 300ms cubic-bezier(.4, 0, .2, 1); }
 .work-card-frame::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(24,24,27,.035); border-radius: inherit; pointer-events: none; }
 .work-card:hover .work-card-frame, .work-card:focus-visible .work-card-frame, .work-related-card:hover .work-card-frame, .work-related-card:focus-visible .work-card-frame { transform: scale(.99); }
 .work-card-pill { position: absolute; bottom: 12px; left: 12px; max-width: calc(100% - 24px); border: 1px solid #f4f4f5; border-radius: 999px; corner-shape: round; background: #fff; color: #18181b; padding: 4px 12px; font-size: 15px; font-weight: 500; line-height: 1.4; }
@@ -49,7 +49,7 @@
 .work-art-snippet i:last-child { width: 65%; }
 
 /* Native modal supplies focus containment, background inertness, and Escape. */
-.work-dialog { width: 88vw; max-width: 1400px; height: calc(100svh - 48px); max-height: calc(100svh - 48px); margin: auto; padding: 0; border: 0; border-radius: 26px; background: #fff; color: #52525b; overflow: hidden; box-shadow: 0 24px 90px #18181b1a; transition: width 300ms ease, height 300ms ease, max-height 300ms ease, border-radius 300ms ease; }
+.work-dialog { width: 88vw; max-width: 1400px; height: calc(100svh - 48px); max-height: calc(100svh - 48px); margin: auto; padding: 0; border: 0; border-radius: var(--r-xl); background: #fff; color: #52525b; overflow: hidden; box-shadow: 0 24px 90px #18181b1a; transition: width 300ms ease, height 300ms ease, max-height 300ms ease, border-radius 300ms ease; }
 .work-dialog::backdrop { background: #18181b33; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 .work-dialog--expanded { width: 100vw; max-width: none; height: 100svh; max-height: 100svh; border-radius: 0; }
 .work-dialog.is-closing { pointer-events: none; }
@@ -65,13 +65,13 @@
 .work-project-title { font-size: 36px; line-height: 1.15; font-weight: 400; color: #18181b; margin: 0 0 52px; }
 .work-template-label { margin: -22px 0 32px; color: #71717a; font-size: 13px; }
 .work-project-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding-bottom: 36px; border-bottom: 1px solid #f4f4f5; margin: 0; }
-.work-project-meta dt { color: #a1a1aa; font-size: 16px; margin-bottom: 16px; }
+.work-project-meta dt { color: var(--zinc-500); font-size: 16px; margin-bottom: 16px; }
 .work-project-meta dd { margin: 0; color: #52525b; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
 .work-project-person { display: block; }
 .work-project-links { display: flex; flex-wrap: wrap; gap: 12px 24px; padding-top: 20px; font-size: 15px; }
 .work-project-links a { color: #52525b; text-underline-offset: 4px; }
 .work-project-links a:hover { color: #18181b; text-decoration: underline; }
-.work-project-hero { border-radius: 26px; overflow: hidden; margin: 32px 0 64px; }
+.work-project-hero { border-radius: var(--r-xl); overflow: hidden; margin: 32px 0 64px; }
 .work-detail-split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .work-eyebrow { color: #71717a; font-size: 14px; font-weight: 400; text-transform: uppercase; letter-spacing: .015em; margin-bottom: 20px; }
 .work-detail-split h3 { font-size: 22px; font-weight: 400; line-height: 1.4; color: #18181b; margin: 0; }
@@ -87,7 +87,7 @@
 .work-gallery-item figcaption { margin-top: 14px; color: #71717a; font-size: 14px; line-height: 1.5; }
 .work-related { margin-top: 80px; padding-top: 40px; border-top: 1px solid #f4f4f5; }
 .work-related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.work-related-card { min-width: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; padding: 0; border: 0; background: none; color: #18181b; font: inherit; font-size: 15px; cursor: pointer; border-radius: 26px; }
+.work-related-card { min-width: 0; display: flex; flex-direction: column; gap: 12px; text-align: left; padding: 0; border: 0; background: none; color: #18181b; font: inherit; font-size: 15px; cursor: pointer; border-radius: var(--r-xl); }
 .work-related-card > span { padding-inline: 8px; }
 .work-related-year { color: #71717a; }
 
@@ -187,9 +187,46 @@
 .work-project-hero { margin-inline: 0; }
 .work-project-hero figcaption { padding: 8px 4px 0; color: #52525b; font-size: 14px; }
 @media (min-width: 1024px) {
-  .work-grid--featured { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .work-grid--featured { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 24px 32px; }
 }
 @media (min-width: 768px) {
   .work-portfolio-meta { grid-template-columns: 1fr 1fr 1.4fr; }
 }
 .work-project-links + .work-detail-split { margin-top: 32px; }
+
+/* Editorial hierarchy: one lead result, two supporting projects, then the catalog. */
+.work-card-entry { min-width: 0; }
+.work-card-copy { display: block; width: 100%; }
+.work-card-role, .work-card-result, .work-card-credit, .work-card-view { display: block; padding: 4px 4px 0; }
+.work-card-role { color: var(--zinc-700); font-size: 15px; }
+.work-card-result { color: var(--brown-600); font-size: 16px; font-weight: 600; }
+.work-card-credit { font-size: 12px; color: var(--zinc-500); }
+.work-card-view { color: var(--brown-600); font-size: 13px; margin-top: 5px; }
+.work-card:hover .work-card-view, .work-card:focus-visible .work-card-view { text-decoration: underline; text-underline-offset: 3px; }
+.work-card-links { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 2px 4px 0; }
+.work-card-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; font-size: 14px; color: var(--brown-600); text-decoration: underline; text-underline-offset: 3px; }
+.work-card-entry--lead .work-cover-media { object-fit: cover; object-position: center top; }
+.work-card-entry--lead .work-card-title { font-size: 22px; }
+.work-card-entry--lead .work-card-links a:first-child { background: var(--brown-600); color: white; border-radius: var(--r-md); padding-inline: 14px; text-decoration: none; }
+.work-card-entry--lead .work-card-view { display: none; }
+.project-category-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; border-bottom: 1px solid var(--zinc-200); margin: 0 0 28px; }
+.project-category-nav button { min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; color: var(--brown-600); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.work-group-title { font-size: 26px; scroll-margin-top: 16px; }
+.work-grid--catalog .work-card-description { font-size: 14px; }
+.work-grid--catalog .work-card-title { font-size: 16px; }
+.work-dialog-control { width: 44px; height: 44px; }
+.work-project-meta dt { font-size: 13px; margin-bottom: 8px; }
+.work-project-title { margin-bottom: 24px; }
+.work-project-links a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; }
+.work-project-hero { margin: 24px 0 32px; }
+.work-detail-section { margin-top: 32px; padding-top: 24px; }
+@media (min-width: 1024px) {
+  .work-grid--featured .work-card-entry:first-child { grid-row: span 2; }
+  .work-grid--featured .work-card-entry:not(:first-child) .work-cover { aspect-ratio: 2.75; }
+  .work-grid--featured .work-card-entry:not(:first-child) .work-card-detail { display: none; }
+  .work-grid--featured .work-card-entry:not(:first-child) .work-card-description { font-size: 14px; }
+  .work-grid--catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .work-grid--featured .work-card-entry:first-child { grid-column: 1/-1; }
+}

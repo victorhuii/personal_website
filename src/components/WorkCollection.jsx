@@ -19,12 +19,18 @@ export default function WorkCollection({ scope, groups }) {
   };
 
   return <>
-    <main className={scope === "projects" ? "work-main projects-main gutter" : "work-main gutter"} ref={rootRef} data-cursor-root data-cursor-scope={scope}>
+    <main id="main-content" tabIndex={-1} className={scope === "projects" ? "work-main projects-main gutter" : "work-main gutter"} ref={rootRef} data-cursor-root data-cursor-scope={scope}>
       <div className="work-container">
+        <h1 className="visually-hidden">{scope === "projects" ? "Projects" : "Work"}</h1>
         {groups.map(({ id, title, projects: cards }) => <section className="work-group" key={id} aria-labelledby={`${scope}-${id}`}>
+          {scope === "projects" && id === groups[1]?.id && <nav className="project-category-nav" aria-label="Project categories">
+            {groups.filter(group => group.id !== "featured").map(group => <button type="button" key={group.id}
+              onClick={() => document.getElementById(`${scope}-${group.id}`)?.scrollIntoView({ block: "start" })}>{group.title}</button>)}
+          </nav>}
           <h2 id={`${scope}-${id}`} className="work-group-title">{title}</h2>
-          <div className={`work-grid${id === "featured" ? " work-grid--featured" : ""}`}>
-            {cards.map((project, index) => <WorkCard key={project.id} project={project} index={index} onOpen={open} cursorReveal />)}
+          <div className={`work-grid${id === "featured" ? " work-grid--featured" : scope === "projects" ? " work-grid--catalog" : ""}`}>
+            {cards.map((project, index) => <WorkCard key={project.id} project={project} onOpen={open} cursorReveal
+              featured={id === "featured"} priority={id === "featured" && index === 0} />)}
           </div>
         </section>)}
       </div>

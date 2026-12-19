@@ -167,6 +167,21 @@ function AppContent() {
   }, []);
 
 
+  useEffect(() => {
+    const titles = {
+      home: "Victor Hui | Software Engineering & Data Science",
+      work: "Work — Victor Hui",
+      projects: "Projects — Victor Hui",
+      about: "About — Victor Hui",
+      portfolio: "Photography — Victor Hui",
+      photography: "Photography gallery — Victor Hui",
+      "projects/missionguard": "MissionGuard — Victor Hui",
+      "projects/mars-terrain": "Mars Rover Terrain Segmentation — Victor Hui",
+      "creation-2": "Particle study — Victor Hui",
+    };
+    document.title = titles[page];
+  }, [page]);
+
   /*
   =====================================
   LANDING PAGE
@@ -270,6 +285,13 @@ function AppContent() {
 
 export default function App() {
   return <>
+    <a className="skip-to-main" href="#main-content" onClick={event => {
+      const main = document.querySelector("main");
+      if (!main) return;
+      event.preventDefault();
+      main.focus({ preventScroll: true });
+      main.scrollIntoView({ block: "start" });
+    }}>Skip to content</a>
     <GooglyCursor />
     <AppContent />
   </>;

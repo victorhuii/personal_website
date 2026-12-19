@@ -161,7 +161,7 @@ export default function PortfolioPage() {
       collection?.focus({ preventScroll: true });
       collection?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }}>Skip to photographs</a>
-    <main className="portfolio-main">
+    <main id="main-content" tabIndex={-1} className="portfolio-main">
       <PortfolioCover onExplore={scrollToGallery} ready={coverReady} onReady={() => setCoverReady(true)} />
 
       <nav className="portfolio-gallery-nav" aria-label="Photo categories" ref={galleryRef}>

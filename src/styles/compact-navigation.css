@@ -17,6 +17,7 @@
   height: 40px;
   border: 1px solid var(--compact-mark-border, var(--compact-ink, #171717));
   border-radius: 50%;
+  corner-shape: squircle;
   background: var(--compact-mark-background, #fff);
   color: var(--compact-ink, #171717);
   font: italic 400 18px/1 Georgia, serif;

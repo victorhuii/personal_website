@@ -18,7 +18,7 @@ export default function TopHeader({ page }) {
           <SlidingPillNavigation page={page} />
         </div>
         <div className="identity-copy">
-          <h1>{SITE.name}</h1>
+          <p className="identity-name">{SITE.name}</p>
           <p><TypedTagline /></p>
         </div>
       </div>

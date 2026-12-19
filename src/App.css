@@ -102,11 +102,10 @@
 
   color-scheme: light;
 
-  corner-shape: squircle;
 
 }
 
-* { box-sizing: border-box; corner-shape: squircle; }
+* { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
 
@@ -701,14 +700,14 @@ a.shelf-source:hover { color: var(--brown-500); }
 .site-heading .compact-topbar { gap: 12px; }
 .site-heading .identity-mark { margin: 0; }
 .site-heading .identity-copy { margin-top: 16px; }
-.site-heading .identity-copy h1 {
+.site-heading .identity-copy .identity-name {
   color: #171717;
   font-size: 34px;
   line-height: 1.2;
   font-weight: 400;
   letter-spacing: -.04em;
 }
-.site-heading .identity-copy p { margin-top: 6px; color: var(--zinc-500); font-size: 18px; line-height: 1.5; font-weight: 400; }
+.site-heading .identity-copy p:not(.identity-name) { margin-top: 6px; color: var(--zinc-500); font-size: 18px; line-height: 1.5; font-weight: 400; }
 .site-heading .top-links {
   flex-wrap: nowrap;
   gap: clamp(0px, calc(2.5vw - 20px), 16px);
@@ -734,8 +733,8 @@ a.shelf-source:hover { color: var(--brown-500); }
   .site-heading .top-links { gap: 4px; margin-right: -6px; }
   .site-heading .top-links a { font-size: 13px; padding: 8px 6px; min-height: 44px; display: inline-flex; align-items: center; }
   .site-heading .identity-copy { margin-top: 12px; }
-  .site-heading .identity-copy h1 { font-size: 32px; }
-  .site-heading .identity-copy p { font-size: 16px; }
+  .site-heading .identity-copy .identity-name { font-size: 32px; }
+  .site-heading .identity-copy p:not(.identity-name) { font-size: 16px; }
   .about-cursor-page .site-main .about-section { margin-top: 9px; }
 }
 @media (max-width: 360px) {
@@ -759,3 +758,13 @@ a.shelf-source:hover { color: var(--brown-500); }
   .photo-greeting svg { width: 44px; left: calc(100% + 6px); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Shared text roles and spacing. Keep the original signature shape on marks. */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.compact-mark, .landing-mark { border-radius: 50%; corner-shape: squircle; }
+:where(.landing-root, .landing-root *) { corner-shape: squircle; }
+.identity-copy .identity-name { margin: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-to-main { position: fixed; top: 8px; left: 8px; z-index: 1000000; padding: 12px 16px; color: var(--brown-600); background: var(--white); transform: translateY(-150%); }
+.skip-to-main:focus { transform: none; }

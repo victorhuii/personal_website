@@ -31,14 +31,14 @@
   gap: 4px 16px;
   margin-bottom: 24px;
 }
-.about-copy .about-name-heading h2 {
+.about-copy .about-name-heading h1 {
   font-size: clamp(30px, 2.35vw, 34px);
   font-weight: 400;
   letter-spacing: -.035em;
   margin: 0;
 }
 .about-chinese-name {
-  color: #b5a28e;
+  color: #875b3d;
   font-family: "Yuji Boku Name", "STKaiti", "KaiTi", serif;
   font-size: clamp(25px, 2.1vw, 34px);
   line-height: 1.1;

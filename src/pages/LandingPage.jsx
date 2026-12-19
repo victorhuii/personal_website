@@ -789,7 +789,7 @@ export default function LandingPage() {
 
 
   return (
-    <main className="landing-root">
+    <main id="main-content" tabIndex={-1} className="landing-root">
 
       <div className="landing-hero">
 

@@ -43,7 +43,7 @@ export default function TypedTagline() {
       style={{ minWidth: `${longestWord + 6}ch` }}>
       <span aria-hidden="true">{rolePrefix(reducedMotion ? words[0] : current)}</span>
       <span className="typed-tagline-role" aria-hidden="true">{reducedMotion ? words[0] : current.slice(0, position.length)}</span>
-      <span className="typed-tagline-cursor" aria-hidden="true" />
+      {position.word !== words.length - 1 && <span className="typed-tagline-cursor" aria-hidden="true" />}
     </span>
   );
 }

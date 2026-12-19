@@ -13,27 +13,28 @@ export default function MarsTerrainPage() {
     return () => { document.title = previous; };
   }, []);
 
-  return <main className="project-study gutter" ref={rootRef} data-cursor-root data-cursor-scope="mars-terrain">
+  return <main id="main-content" tabIndex={-1} className="project-study gutter" ref={rootRef} data-cursor-root data-cursor-scope="mars-terrain">
     <article className="project-study-inner" aria-labelledby="mars-terrain-title">
       <a className="project-back" href="#/projects"><span aria-hidden="true">←</span> All projects</a>
       <header className="project-study-intro" data-cursor-reveal="text" data-cursor-key="project-introduction">
         <p className="project-kicker">Independent project</p>
-        <h2 id="mars-terrain-title">{project.title}</h2>
+        <h1 id="mars-terrain-title">{project.title}</h1>
         <p className="project-study-subtitle">{project.subtitle}</p>
         <p className="project-study-lead">{project.description}</p>
         <ProjectLinks project={project} />
-        <dl className="project-study-meta">
-          <div><dt>My role</dt><dd>Data preparation, model training and evaluation, frontend, testing and deployment</dd></div>
-          <div><dt>Data</dt><dd>AI4Mars · Curiosity rover imagery</dd></div>
-          <div><dt>Built with</dt><dd>{project.stack.join(" · ")}</dd></div>
-        </dl>
+
       </header>
-      <figure className="project-screenshot mars-terrain-screenshot">
+      <figure className="project-screenshot mars-terrain-screenshot" data-cursor-reveal="image">
         <a href={project.dashboard.src} target="_blank" rel="noopener noreferrer" aria-label="Open full-size terrain result screenshot">
           <img {...project.dashboard} decoding="async" />
         </a>
         <figcaption>{project.attribution}<span className="project-image-hint">Open image to view at full size ↗</span></figcaption>
       </figure>
+      <dl className="project-study-meta">
+          <div><dt>My role</dt><dd>Data preparation, model training and evaluation, frontend, testing and deployment</dd></div>
+          <div><dt>Data</dt><dd>AI4Mars · Curiosity rover imagery</dd></div>
+          <div><dt>Built with</dt><dd>{project.stack.join(" · ")}</dd></div>
+        </dl>
       <section className="project-study-section" aria-labelledby="mars-problem">
         <div className="project-section-heading"><p className="project-kicker">The problem</p><h3 id="mars-problem">Identify terrain, pixel by pixel.</h3></div>
         <div className="project-prose"><p>I built a segmentation model to distinguish soil, bedrock, sand and large rocks in historical Mars rover images. The app makes its predictions visible alongside the original image, so people can explore where the model works and where it struggles.</p></div>

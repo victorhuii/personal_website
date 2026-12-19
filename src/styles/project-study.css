@@ -28,14 +28,14 @@
 .project-back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--zinc-500); font-size: 14px; }
 .project-back:hover { color: var(--brown-600); }
 .project-study-intro { margin: 24px 0 32px; }
-.project-study-intro h2 { margin: 7px 0 8px; color: var(--zinc-800); font-size: clamp(36px, 4vw, 48px); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; }
+.project-study-intro h1 { margin: 7px 0 8px; color: var(--zinc-800); font-size: clamp(36px, 4vw, 48px); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; }
 .project-study-subtitle { color: var(--zinc-700); font-size: clamp(18px, 2vw, 23px); line-height: 1.4; }
 .project-study-lead { max-width: 72ch; margin: 20px 0 24px; color: var(--zinc-600); font-size: 17px; line-height: 1.65; }
 .project-study-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 36px; margin: 30px 0 0; padding-block: 24px; border-top: 1px solid var(--zinc-100); }
 .project-study-meta dt { margin-bottom: 7px; color: var(--zinc-500); font-size: 13px; }
 .project-study-meta dd { margin: 0; color: var(--zinc-700); font-size: 15px; line-height: 1.5; }
 .project-screenshot { margin: 0; min-width: 0; }
-.project-screenshot > a { display: block; overflow: hidden; border: 1px solid var(--zinc-200); border-radius: var(--r-signature); background: #101513; }
+.project-screenshot > a { display: block; overflow: hidden; border: 1px solid var(--zinc-200); border-radius: var(--r-xl); background: #101513; }
 .project-screenshot img { display: block; width: 100%; height: auto; }
 .project-screenshot figcaption, .project-architecture figcaption { margin-top: 13px; max-width: 90ch; color: var(--zinc-500); font-size: 13px; line-height: 1.6; }
 .project-image-hint { display: block; margin-top: 3px; font-size: 12px; }
@@ -144,3 +144,8 @@
 
 .featured-project + .featured-project { margin-top: clamp(64px, 8vw, 112px); }
 .mars-terrain-screenshot { max-width: 800px; margin-inline: auto; }
+
+.project-study-intro h1 { text-wrap: balance; }
+.project-study-meta { margin-bottom: 28px; }
+.project-study-section { padding-block: 44px; }
+.project-study-nav button { min-height: 44px; }

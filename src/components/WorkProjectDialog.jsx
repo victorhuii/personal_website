@@ -101,6 +101,8 @@ export default function WorkProjectDialog({ project, projects, triggerRef, onSel
           {links.length > 0 && <nav className="work-project-links" aria-label="Project resources">
             {links.map(link => <a key={link.label} href={link.href} target={link.href.startsWith("#") ? undefined : "_blank"} rel={link.href.startsWith("#") ? undefined : "noopener noreferrer"}>{link.label}<span aria-hidden="true"> {link.href.startsWith("#") ? "→" : "↗"}</span></a>)}
           </nav>}
+          {project.kind !== "experience" && <figure className="work-project-hero"><WorkCover project={project} priority />
+            {project.coverCaption && <figcaption>{project.coverCaption}</figcaption>}</figure>}
           {project.kind === "experience" && <header className="work-experience-intro"><h3>{project.focus}</h3><p>{project.summary}</p></header>}
           <section className="work-detail-split">
             <h3 className="work-section-heading">{project.overviewLabel || "The problem"}</h3>
@@ -118,8 +120,6 @@ export default function WorkProjectDialog({ project, projects, triggerRef, onSel
             </div>
           </section>)}
           {project.tools?.length > 0 && <section className="work-detail-split work-detail-section"><div><h3 className="work-section-heading">Skills & tools</h3></div><ul className="work-experience-tools" aria-label="Skills and tools">{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul></section>}
-          {project.kind !== "experience" && <figure className="work-project-hero"><WorkCover project={project} priority />
-            {project.coverCaption && <figcaption>{project.coverCaption}</figcaption>}</figure>}
           {project.gallery?.length > 0 && <section className="work-gallery">
             <p className="work-eyebrow">Screenshots & demo</p>
             {project.gallery.map((item, index) => <figure className="work-gallery-item" key={index}>

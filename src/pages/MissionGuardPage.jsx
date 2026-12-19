@@ -71,25 +71,26 @@ export default function MissionGuardPage() {
     section?.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth", block: "start" });
   };
 
-  return <main className="project-study gutter" ref={rootRef} data-cursor-root data-cursor-scope="missionguard">
+  return <main id="main-content" tabIndex={-1} className="project-study gutter" ref={rootRef} data-cursor-root data-cursor-scope="missionguard">
     <article className="project-study-inner" aria-labelledby="missionguard-title">
       <a className="project-back" href="#/projects"><span aria-hidden="true">←</span> All projects</a>
       <header className="project-study-intro" data-cursor-reveal="text" data-cursor-key="project-introduction">
         <p className="project-kicker">Independent project · 2026</p>
-        <h2 id="missionguard-title">MissionGuard</h2>
+        <h1 id="missionguard-title">MissionGuard</h1>
         <p className="project-study-subtitle">{project.subtitle}</p>
         <p className="project-study-lead">I built a research pipeline and a dashboard to explore a difficult question: when does unusual spacecraft telemetry deserve an alert? The work connects time-series modeling, evaluation, API design, and an interactive application.</p>
         <ProjectLinks project={project} />
-        <dl className="project-study-meta">
-          <div><dt>My role</dt><dd>Data science, ML, and full-stack engineering</dd></div>
-          <div><dt>Data</dt><dd>NASA/JPL Telemanom · SMAP and MSL</dd></div>
-          <div><dt>Public demo</dt><dd>Historical, precomputed replay · 4 channels</dd></div>
-        </dl>
+
       </header>
 
       <Screenshot image={project.dashboard} priority>
         The Telemetry Monitor: select a channel and detector, replay a 300-reading window, and compare predictions with NASA-labeled intervals.
       </Screenshot>
+      <dl className="project-study-meta">
+          <div><dt>My role</dt><dd>Data science, ML, and full-stack engineering</dd></div>
+          <div><dt>Data</dt><dd>NASA/JPL Telemanom · SMAP and MSL</dd></div>
+          <div><dt>Public demo</dt><dd>Historical, precomputed replay · 4 channels</dd></div>
+        </dl>
 
       <nav className="project-study-nav" aria-label="MissionGuard case study sections">
         {SECTIONS.map(([id, label]) => <button type="button" key={id} onClick={() => navigateToSection(id)} aria-controls={`missionguard-${id}`}>{label}</button>)}
