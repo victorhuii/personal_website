@@ -41,11 +41,18 @@
 .compact-nav a:hover { opacity: .45; }
 .compact-mark:focus-visible, .compact-nav a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 @media (max-width: 700px) {
-  .compact-topbar { height: 34px; min-height: 34px; }
+  .compact-topbar { height: auto; min-height: 44px; }
   .compact-mark { width: 34px; height: 34px; flex-basis: 34px; font-size: 15px; }
   .compact-nav { gap: 16px; }
-  .compact-nav a { font-size: 10px; }
+  .compact-nav a { font-size: 13px; min-height: 44px; display: inline-flex; align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .compact-mark, .compact-nav a { transition: none; }
 }
+
+@media (max-width: 480px) {
+  .compact-topbar { display: grid; gap: 8px; }
+  .compact-nav { flex-wrap: wrap; gap: 4px 12px; }
+  .compact-nav a { font-size: 13px; }
+}
+.compact-nav a[aria-current="page"] { font-weight: 600; }

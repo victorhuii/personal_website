@@ -27,7 +27,7 @@ export default function GooglyCursor() {
     if (!cursor || !dot) return;
 
     if (
-      window.matchMedia("(pointer: coarse)").matches
+      window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches
     ) {
       return;
     }
@@ -55,8 +55,6 @@ export default function GooglyCursor() {
     }
     const layerObserver = new MutationObserver(syncCursorLayer);
     layerObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["open"] });
-
-    page.classList.add("has-googly-cursor");
 
     const reducedMotion =
       window.matchMedia(
@@ -114,6 +112,12 @@ export default function GooglyCursor() {
     }
 
     function handleMove(event) {
+      const target = event.target instanceof Element ? event.target : null;
+      if (event.pointerType === "touch" || target?.closest('input, textarea, [contenteditable], .work-prose, .about-copy > p, .project-study-section p, dialog[open]')) {
+        handleLeave();
+        return;
+      }
+      page.classList.add("has-googly-cursor");
       mouseX = event.clientX;
       mouseY = event.clientY;
 
@@ -171,21 +175,11 @@ export default function GooglyCursor() {
     }
 
     function handleEnter(event) {
-      mouseX = event.clientX;
-      mouseY = event.clientY;
-
-      lastMouseX = mouseX;
-      lastMouseY = mouseY;
-
-      started = true;
-
-      moveOuterCursor();
-
-      cursor.style.opacity = "1";
-      schedule();
+      handleMove(event);
     }
 
     function handleLeave() {
+      page.classList.remove("has-googly-cursor");
       cursor.style.opacity = "0";
 
       started = false;

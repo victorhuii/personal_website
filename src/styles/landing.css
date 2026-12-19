@@ -802,7 +802,10 @@ MOBILE
 
 
   .landing-nav a {
-    font-size: 10px;
+    font-size: 13px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
 
@@ -926,4 +929,11 @@ REDUCED MOTION
   .landing-enter-site::after {
     transition: none;
   }
+}
+
+@media (max-width: 480px) {
+  .landing-topbar { height: auto; min-height: 0; display: grid; gap: 6px; }
+  .landing-nav { gap: 4px 12px; flex-wrap: wrap; }
+  .landing-nav a { font-size: 13px; }
+  .landing-frame { height: calc(100svh - 148px); }
 }

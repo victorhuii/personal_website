@@ -115,7 +115,7 @@
 /* Entry follows the existing intro sequence; each feature moves as one piece. */
 @media (prefers-reduced-motion: no-preference) {
   .site-heading::before { animation: aboutHeaderMistEnter var(--motion-enter) var(--motion-out) 100ms backwards; }
-  .site-main .about-extras { animation: aboutDetailsEnter var(--motion-enter) var(--motion-out) 220ms backwards; }
+
 }
 @keyframes aboutHeaderMistEnter { from { opacity: 0; } to { opacity: 1; } }
-@keyframes aboutDetailsEnter { from { opacity: 0; visibility: hidden; transform: translateY(20px); } to { opacity: 1; visibility: visible; transform: none; } }
+

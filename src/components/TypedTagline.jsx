@@ -7,10 +7,10 @@ const rolePrefix = word => word.startsWith("ML ") ? "I'm an " : "I'm a ";
 
 export default function TypedTagline() {
   const words = WORDS;
-  const [position, setPosition] = useState({ word: 0, length: 0, deleting: false });
+  const [position, setPosition] = useState({ word: 0, length: WORDS[0]?.length ?? 0, deleting: false });
 
   useEffect(() => {
-    if (words.length === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (words.length === 0 || position.word === words.length - 1 && position.length === words.at(-1).length && !position.deleting || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const current = words[position.word % words.length];
     const delay = position.deleting
