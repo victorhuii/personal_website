@@ -29,9 +29,9 @@ export const SITE = {
     location: "Bay Area · University of California, Berkeley",
     education: "B.A. Data Science & Business and Industrial Analytics",
     paragraphs: [
-      "I love exploring the intersection of data science and software engineering, and discovering how these technologies can be applied across different fields such as healthcare and seismology, to make a meaningful impact on people's lives.",
-      "I'm a hands-on learner who enjoys experimenting with new technologies and watching ideas come to life through projects. I'm especially interested in how AI can elevate human productivity, understand its limits, and push beyond them to bring out more of what people can do.",
-      "In the future, I hope to build for causes I believe in and learn from people solving meaningful problems at scale, turning ambitious ideas into things people can actually use.",
+      "I love exploring the intersection of data science and software engineering, and applying both to fields like healthcare and seismology to make a meaningful impact on people's lives.",
+      "I learn by building projects with new technologies and seeing ideas come to life. I'm especially interested in how AI can elevate human productivity, where its limitations lie, and how we can push beyond them.",
+      "I hope to build for causes I believe in, learn from people solving meaningful problems at scale, and turn ambitious ideas into things people can use.",
       "Outside of work, you'll find me playing badminton, fishing, lifting, DJing, cooking and baking, hosting dinner nights with friends, and eating lots of good food.",
       "On campus, I'm actively involved with 2 student organizations: Web Development @ Berkeley as a Software Engineer and Hackathons @ Berkeley as a Sponsorship Director.",
       "Three words to describe me: analytical, purposeful, proactive.",
@@ -195,7 +195,7 @@ export const COMMUNITIES = [
     logo: "/communities/logos/webatberkeley.jpg",
     websiteUrl: "https://webatberkeley.org/",
     instagramUrl: "https://www.instagram.com/webatberkeley/",
-    description: "The people and moments behind the code.",
+    description: "I’m a software engineer with Web Development @ Berkeley.",
     photos: [
       { id: "wdb-1", src: "/communities/wdb/fa25-photoshoot.jpg", caption: "FA25 Club Photoshoot", fit: "contain", ratio: "6000 / 3376" },
       { id: "wdb-2", src: "/communities/wdb/sp26-lineage.jpg", caption: "SP26 Head of Lineage", fit: "contain", ratio: "3 / 4" },
@@ -210,7 +210,7 @@ export const COMMUNITIES = [
     logo: "/communities/logos/calhacks.jpg",
     websiteUrl: "https://hackberkeley.org/",
     instagramUrl: "https://www.instagram.com/calhacks/",
-    description: "Building things with even cooler people.",
+    description: "I’m a Sponsorship Director with Hackathons @ Berkeley.",
     photos: [
       { id: "hack-1", src: "/communities/hackathons/group.jpg", caption: "Cal Hacks 13.0 Team", fit: "contain", ratio: "5777 / 3851" },
       { id: "hack-2", src: "/communities/hackathons/venue.jpg", caption: "Cal Hacks 13.0 · Palace of Fine Arts", fit: "contain", ratio: "3600 / 2400" },

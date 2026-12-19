@@ -13,7 +13,7 @@
 }
 
 .experience-layout {
-  --experience-panel-height: clamp(580px, calc(100vh - 220px), 760px);
+  --experience-panel-height: clamp(480px, 65vh, 640px);
   display: grid;
   grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
   align-items: start;
@@ -59,12 +59,12 @@
 
 .experience-detail {
   min-width: 0;
-  min-height: var(--experience-panel-height);
+  min-height: min(440px, var(--experience-panel-height));
   padding: clamp(22px, 3vw, 34px);
   border: 1px solid var(--zinc-200);
-  border-radius: 18px;
+  border-radius: var(--r-xl);
   background: #fff;
-  box-shadow: var(--shadow-default);
+  box-shadow: none;
 }
 .experience-detail-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
 .experience-detail-heading > div { min-width: 0; }

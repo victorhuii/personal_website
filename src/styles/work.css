@@ -148,7 +148,7 @@
 .work-experience-detail .work-project-company-logo { width: 64px; height: 64px; margin-bottom: 24px; border-radius: 14px; }
 .work-experience-detail .work-project-title { font-size: clamp(26px, 3vw, 38px); line-height: 1.2; text-wrap: balance; color: #3f3f46; }
 .work-experience-detail .work-project-website { margin-bottom: 28px; }
-.work-experience-meta { grid-template-columns: 1fr 1.5fr 1fr; gap: 24px; padding-bottom: 28px; }
+.work-experience-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-bottom: 28px; }
 .work-experience-meta dt { font-size: 13px; color: #71717a; margin-bottom: 8px; }
 .work-experience-meta dd { font-size: 14px; overflow-wrap: normal; }
 .work-experience-intro { margin: 32px 0 36px; max-width: 720px; }
@@ -157,7 +157,7 @@
 .work-experience-detail .work-detail-split { grid-template-columns: 160px minmax(0, 1fr); gap: 32px; }
 .work-experience-detail .work-section-heading { font-size: 15px; line-height: 1.6; font-weight: 600; color: #3f3f46; margin: 0; }
 .work-experience-detail .work-prose { font-size: 15px; line-height: 1.75; }
-.work-experience-detail .work-prose ul { margin: 0; }
+.work-experience-detail .work-prose ul { margin: 0; padding-left: 16px; }
 .work-experience-detail .work-prose li { margin-bottom: 14px; padding-left: 5px; }
 .work-experience-detail .work-prose li:last-child { margin-bottom: 0; }
 .work-experience-detail .work-prose li::marker { color: var(--accent, #896448); }
@@ -167,7 +167,6 @@
 @media (max-width: 767px) {
   .work-experience-detail { padding-top: 12px; }
   .work-experience-meta { grid-template-columns: 1fr 1fr; gap: 20px; }
-  .work-experience-meta > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
   .work-experience-detail .work-detail-split { grid-template-columns: 1fr; gap: 14px; }
   .work-experience-intro { margin: 26px 0 28px; }
 }
@@ -230,3 +229,14 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   .work-grid--featured .work-card-entry:first-child { grid-column: 1/-1; }
 }
+
+.work-preview-toolbar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.work-preview-toolbar button { min-height: 44px; background: transparent; border: 0; color: var(--brown-600); text-decoration: underline; text-underline-offset: 4px; font-size: 13px; cursor: pointer; }
+.work-dialog-role { color: var(--zinc-700); font-size: 20px; font-weight: 500; margin: 0 0 8px; }
+.work-dialog-outcome { max-width: 72ch; color: var(--brown-600); border-left: 2px solid var(--brown-300); padding-left: 14px; margin: 0 0 28px; font-size: 15px; }
+.work-media-credit { padding-top: 24px; margin-top: 24px; border-top: 1px solid var(--zinc-100); font-size: 13px; color: var(--zinc-500); }
+.work-media-credit a { text-decoration: underline; text-underline-offset: 3px; }
+.work-experience-intro { margin: 24px 0; }
+.work-experience-detail .work-project-company-logo { margin-bottom: 16px; }
+.work-experience-detail .work-project-website { margin-bottom: 20px; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .work-preview-toolbar { display: none; } }

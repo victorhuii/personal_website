@@ -1,48 +1,44 @@
 import { useEffect, useRef, useState } from "react";
 
-// Silent, locally hosted clips avoid third-party player UI and caption overlays.
-// Posters are actual frames from each clip, so loading never shows a title card.
-export default function WorkBannerVideo({ cover, reduced }) {
-  const container = useRef(null);
+// Static poster by default. Only the collection's active preview mounts a
+// video, and it pauses whenever it is offscreen or the document is hidden.
+function ActivePreview({ cover }) {
   const video = useRef(null);
-  const [near, setNear] = useState(false);
-  const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      setVisible(entry.isIntersecting);
-      if (entry.isIntersecting) setNear(true);
-    }, { threshold: 0.05 });
-    observer.observe(container.current);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
     const element = video.current;
     if (!element) return;
-    const updatePlayback = () => {
-      if (visible && !document.hidden && !reduced) {
-        element.muted = true;
-        element.play().catch(() => {});
-      } else element.pause();
+    let visible = false;
+    const update = () => {
+      if (visible && !document.hidden) element.play().catch(() => {});
+      else element.pause();
     };
-    updatePlayback();
-    document.addEventListener("visibilitychange", updatePlayback);
-    return () => document.removeEventListener("visibilitychange", updatePlayback);
-  }, [near, visible, reduced, cover.video]);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }, { threshold: .05 });
+    observer.observe(element);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      element.pause();
+    };
+  }, [cover.video]);
 
-  return <div ref={container} className="work-banner" aria-hidden="true">
-    {cover.poster && <img className="work-banner-poster" src={cover.poster} alt="" loading="lazy" decoding="async" />}
-    {!reduced && near && !failed && <video ref={video}
-      className={`work-banner-native${playing ? " is-playing" : ""}`}
-      src={cover.video} poster={cover.poster} autoPlay muted loop playsInline
-      controls={false} disablePictureInPicture preload="metadata" tabIndex={-1}
-      onPlaying={() => {
-        setPlaying(true);
-        if (!visible || document.hidden) video.current?.pause();
-      }}
-      onError={() => { setFailed(true); setPlaying(false); }} />}
+  if (failed) return null;
+  return <video ref={video}
+    className={`work-banner-native${playing ? " is-playing" : ""}`}
+    src={cover.video} poster={cover.poster} muted loop playsInline
+    controls={false} disablePictureInPicture preload="metadata" tabIndex={-1}
+    onPlaying={() => setPlaying(true)} onError={() => setFailed(true)} />;
+}
+
+export default function WorkBannerVideo({ cover, reduced, active, priority }) {
+  return <div className="work-banner" aria-hidden="true">
+    {cover.poster && <img className="work-banner-poster" src={cover.poster} alt="" loading={priority ? "eager" : "lazy"} decoding="async" />}
+    {!reduced && active && <ActivePreview cover={cover} />}
   </div>;
 }

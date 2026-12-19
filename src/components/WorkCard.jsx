@@ -1,20 +1,26 @@
 import WorkCover from "./WorkCover";
 
-export default function WorkCard({ project, onOpen, cursorReveal = false, featured = false, priority = false }) {
+export default function WorkCard({ project, onOpen, cursorReveal = false, featured = false, priority = false, previewActive = false, onPreview }) {
   const experience = project.kind === "experience";
   const detail = project.year || (featured ? project.category : "");
   const directLinks = featured ? (project.links || []).filter(link =>
     link.href && ["Full case study", "Live app", "Live demo", "Recorded demo", "GitHub"].includes(link.label)) : [];
   const coverProject = featured && project.featuredCover ? { ...project, cover: project.featuredCover } : project;
 
+  const hasPreview = experience && Boolean(project.cover?.video);
   return (
-    <article className={`work-card-entry${project.featuredCover && featured ? " work-card-entry--lead" : ""}`}>
+    <article data-preview-id={hasPreview ? project.id : undefined}
+      onPointerEnter={hasPreview ? () => onPreview(project.id) : undefined}
+      onPointerLeave={hasPreview ? () => onPreview(null) : undefined}
+      onFocus={hasPreview ? () => onPreview(project.id) : undefined}
+      onBlur={hasPreview ? () => onPreview(null) : undefined}
+      className={`work-card-entry${project.featuredCover && featured ? " work-card-entry--lead" : ""}`}>
       <button type="button" className="work-card"
         onClick={event => onOpen(project, event.currentTarget)}
         aria-haspopup="dialog" aria-label={`Open ${project.title}`}>
         <div className="work-card-frame" data-cursor-reveal={cursorReveal ? "image" : undefined}
           data-cursor-key={cursorReveal ? project.id : undefined}>
-          <WorkCover project={coverProject} priority={priority} />
+          <WorkCover project={coverProject} priority={priority} playPreview={previewActive} />
         </div>
         <span className="work-card-copy">
           <span className="work-card-label">

@@ -54,6 +54,12 @@ export default function WorkProjectDialog({ project, projects, triggerRef, onSel
   const related = [...others.filter(item => item.category === project.category),
     ...others.filter(item => item.category !== project.category)].slice(0, 2);
   const links = (project.links || []).filter(link => link.href);
+  const featuredOutcome = project.kind === "experience" ? project.sections?.[0]?.bullets?.[0] : null;
+  const sections = (project.sections || []).map((section, index) =>
+    featuredOutcome && index === 0
+      ? { ...section, bullets: section.bullets.slice(1) }
+      : section
+  ).filter(section => section.bullets?.length || section.paragraphs?.length || section.title);
 
   return createPortal(
     <dialog id="work-project-dialog" ref={dialogRef}
@@ -84,13 +90,14 @@ export default function WorkProjectDialog({ project, projects, triggerRef, onSel
             <img src={project.logo} alt="" />
           </div> : project.mark && <div className="work-project-mark" aria-hidden="true">{project.mark}</div>}
           <h2 id={`work-title-${project.id}`} className={`work-project-title${project.website ? " has-website" : ""}`}>{project.title}</h2>
+          {project.kind === "experience" && <p className="work-dialog-role">{project.role}</p>}
           {project.website && <a className="work-project-website" href={project.website} target="_blank" rel="noopener noreferrer">
             {new URL(project.website).hostname.replace(/^www\./, "")}<span aria-hidden="true"> ↗</span>
           </a>}
           {project.template && <p className="work-template-label">Project template — replace with your own work</p>}
           <dl className={`work-project-meta${project.kind === "experience" ? " work-experience-meta" : " work-portfolio-meta"}`}>
             {project.year && <div><dt>Dates</dt><dd>{project.year}</dd></div>}
-            <div><dt>{project.kind === "experience" ? "Role" : "Implementation"}</dt><dd>{project.role}</dd></div>
+            {project.kind !== "experience" && <div><dt>Implementation</dt><dd>{project.role}</dd></div>}
             {project.kind === "experience" ? <>
               {project.location && <div><dt>Location</dt><dd>{project.location}</dd></div>}
             </> : <>
@@ -104,6 +111,7 @@ export default function WorkProjectDialog({ project, projects, triggerRef, onSel
           {project.kind !== "experience" && <figure className="work-project-hero"><WorkCover project={project} priority />
             {project.coverCaption && <figcaption>{project.coverCaption}</figcaption>}</figure>}
           {project.kind === "experience" && <header className="work-experience-intro"><h3>{project.focus}</h3><p>{project.summary}</p></header>}
+          {featuredOutcome && <p className="work-dialog-outcome">{featuredOutcome}</p>}
           <section className="work-detail-split">
             <h3 className="work-section-heading">{project.overviewLabel || "The problem"}</h3>
             <div className="work-prose">
@@ -112,7 +120,7 @@ export default function WorkProjectDialog({ project, projects, triggerRef, onSel
               {project.overviewBullets?.length > 0 && <ul>{project.overviewBullets.map((bullet, index) => <li key={bullet} style={{ "--row-index": index }}>{bullet}</li>)}</ul>}
             </div>
           </section>
-          {(project.sections || []).map(section => <section className="work-detail-split work-detail-section" key={section.label}>
+          {sections.map(section => <section className="work-detail-split work-detail-section" key={section.label}>
             <div><h3 className="work-section-heading">{section.label}</h3>{section.title && <p>{section.title}</p>}</div>
             <div className="work-prose">
               {(section.paragraphs || []).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
@@ -129,6 +137,7 @@ export default function WorkProjectDialog({ project, projects, triggerRef, onSel
               {item.caption && <figcaption>{item.caption}</figcaption>}
             </figure>)}
           </section>}
+          {project.kind === "experience" && project.cover?.source && <p className="work-media-credit">Company banner footage · <a href={project.cover.source} target="_blank" rel="noopener noreferrer">{project.cover.credit} ↗</a></p>}
           {related.length > 0 && <section className="work-related">
             <p className="work-eyebrow">{project.kind === "experience" ? "More work" : "More projects"}</p>
             <div className="work-related-grid">{related.map(item => <button type="button" className="work-related-card" key={item.id} disabled={closing} onClick={() => transitionProject(() => onSelect(item))}>

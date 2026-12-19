@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import WorkBannerVideo from "./WorkBannerVideo";
 
 function useReducedMotion() {
@@ -35,28 +35,17 @@ function CoverArtwork({ project }) {
   </div>;
 }
 
-export default function WorkCover({ project, priority = false }) {
+export default function WorkCover({ project, priority = false, playPreview = false }) {
   const [loadedSource, setLoadedSource] = useState("");
-  const videoRef = useRef(null);
   const reduced = useReducedMotion();
   const cover = project.cover || {};
   const source = cover.video || cover.image || "";
   const ready = loadedSource === source;
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (reduced) video.pause();
-    else video.play().catch(() => {});
-  }, [reduced, source]);
   return <div className="work-cover" style={{ "--cover-a": project.tones?.[0] || "#e4edf3", "--cover-b": project.tones?.[1] || "#c9d8e4", "--cover-c": project.tones?.[2] || "#e9ede9" }}>
     {project.logo ? <div className="work-company-cover" style={{ background: project.logoBackground }}>
       <img src={project.logo} alt={project.title} loading={priority ? "eager" : "lazy"} />
     </div> : <CoverArtwork project={project} />}
-    {cover.source ? <WorkBannerVideo key={cover.source} cover={cover} reduced={reduced} /> : cover.video ? <video key={source} className={`work-cover-media${ready ? " is-ready" : ""}`}
-      src={cover.video} poster={cover.poster || undefined} autoPlay={!reduced} muted loop playsInline
-      preload="metadata" aria-label={cover.alt || project.title}
-      ref={videoRef}
-      onLoadedData={() => setLoadedSource(source)} onError={() => setLoadedSource("")} />
+    {cover.video ? <WorkBannerVideo key={source} cover={cover} reduced={reduced} active={playPreview} priority={priority} />
       : cover.image ? <img key={source} className={`work-cover-media${ready ? " is-ready" : ""}`}
         src={cover.image} alt={cover.alt || project.title} loading={priority ? "eager" : "lazy"}
         decoding="async" onLoad={() => setLoadedSource(source)} onError={() => setLoadedSource("")} /> : null}

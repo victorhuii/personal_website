@@ -4,14 +4,7 @@ import { PhotoGreeting, AboutExtras } from "./AboutDetails";
 export default function AboutSection() {
   return (
     <section id="about" className="about-section">
-      <div className="about-photo">
-        <div className="about-photo-frame" data-cursor-reveal="image">
-          {SITE.profilePhoto ? <img src={SITE.profilePhoto} alt={SITE.name} /> : <span>{SITE.monogram}</span>}
-        </div>
-        {SITE.profileCaption && <p className="about-photo-caption" data-cursor-reveal="text">{SITE.profileCaption}</p>}
-        <PhotoGreeting />
-      </div>
-      <div className="about-copy">
+      <div className="about-copy about-introduction">
         <div className="about-name-heading" data-cursor-reveal="text">
           <h1>{SITE.about.heading}</h1>
           <span className="about-chinese-name" lang="zh">{SITE.about.chineseName}</span>
@@ -26,12 +19,21 @@ export default function AboutSection() {
             {SITE.about.education}
           </span>
         </div>
+        <AboutExtras />
+      </div>
+      <div className="about-photo">
+        <div className="about-photo-frame" data-cursor-reveal="image">
+          {SITE.profilePhoto ? <img src={SITE.profilePhoto} alt={SITE.name} /> : <span>{SITE.monogram}</span>}
+        </div>
+        {SITE.profileCaption && <p className="about-photo-caption" data-cursor-reveal="text">{SITE.profileCaption}</p>}
+        <PhotoGreeting />
+      </div>
+      <div className="about-copy about-biography">
         {SITE.about.paragraphs.map((paragraph, index) => (
           <p key={index} data-cursor-reveal="text">{typeof paragraph === "string" ? paragraph : <>
             {paragraph.before}<a href={paragraph.linkUrl} target="_blank" rel="noreferrer">{paragraph.linkText}</a>{paragraph.after}
           </>}</p>
         ))}
-        <AboutExtras />
       </div>
     </section>
   );

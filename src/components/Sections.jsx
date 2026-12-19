@@ -39,7 +39,6 @@ export function ExperienceSection() {
       <div className="experience-block">
         <div className="experience-intro">
           <h2 className="h2">Experience</h2>
-          <p>Where I’ve worked and what I’ve built.</p>
         </div>
         <div className="experience-layout">
           <div className="experience-tabs" role="tablist" aria-label="Experience" data-cursor-reveal="text">
