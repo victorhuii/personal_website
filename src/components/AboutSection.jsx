@@ -1,15 +1,19 @@
 import { SITE } from "../content/siteContent";
 import { PhotoGreeting, AboutExtras } from "./AboutDetails";
+import ListeningPlaque from "./ListeningPlaque";
 
 export default function AboutSection() {
   return (
     <section id="about" className="about-section">
       <div className="about-photo">
-        <div className="about-photo-frame" data-cursor-reveal="image">
-          {SITE.profilePhoto ? <img src={SITE.profilePhoto} alt={SITE.name} /> : <span>{SITE.monogram}</span>}
+        <div className="about-portrait">
+          <div className="about-photo-frame" data-cursor-reveal="image">
+            {SITE.profilePhoto ? <img src={SITE.profilePhoto} alt={SITE.name} /> : <span>{SITE.monogram}</span>}
+          </div>
+          {SITE.profileCaption && <p className="about-photo-caption" data-cursor-reveal="text">{SITE.profileCaption}</p>}
+          <PhotoGreeting />
         </div>
-        {SITE.profileCaption && <p className="about-photo-caption" data-cursor-reveal="text">{SITE.profileCaption}</p>}
-        <PhotoGreeting />
+        <ListeningPlaque />
       </div>
       <div className="about-copy">
         <div className="about-name-heading" data-cursor-reveal="text">
