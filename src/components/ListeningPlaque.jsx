@@ -35,39 +35,28 @@ function Turntable({ track }) {
 
 export default function ListeningPlaque() {
   const [period, setPeriod] = useState("week");
-  const { track, artist } = LISTENING_PREVIEW[period];
+  const { track } = LISTENING_PREVIEW[period];
 
   return (
-    <section className="listening-plaque" aria-label="On repeat music preview"
+    <section className="listening-plaque" aria-label="Top song preview"
       data-cursor-reveal="image" data-cursor-key="listening-plaque">
-      <div className="listening-header">
-        <h3>On repeat</h3>
-        <div className="listening-period" role="group" aria-label="Listening period" data-period={period}>
-          <span className="listening-period-pill" aria-hidden="true" />
-          {Object.keys(LISTENING_PREVIEW).map(value => (
-            <button key={value} type="button" aria-pressed={period === value} onClick={() => setPeriod(value)}>
-              {value === "week" ? "Week" : "Month"}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="listening-track" aria-live="polite">
+      <div className="listening-track">
         <Turntable track={track} />
-        <div className="listening-track-copy" key={period}>
+        <div className="listening-track-copy">
+          <div className="listening-period" role="group" aria-label="Top song period">
+            {Object.keys(LISTENING_PREVIEW).map(value => (
+              <button key={value} type="button" aria-pressed={period === value} onClick={() => setPeriod(value)}>
+                {value === "week" ? "Week" : "Month"}
+              </button>
+            ))}
+          </div>
           <span className="listening-label">Top song</span>
-          <a className="listening-track-title" href={track.url} target="_blank" rel="noreferrer">{track.title}</a>
+          <a className="listening-track-title" aria-live="polite" href={track.url} target="_blank" rel="noreferrer">{track.title}</a>
           <span className="listening-track-artist">{track.artist}</span>
           <a className="listening-open" href={track.url} target="_blank" rel="noreferrer">Spotify <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div className="listening-artist" aria-live="polite" key={period}>
-        <a href={artist.url} target="_blank" rel="noreferrer" aria-label={`${artist.name} on Spotify`}>
-          <img src={artist.image} alt="" width="38" height="38" loading="lazy" />
-          <span><span className="listening-label">Top artist</span><strong>{artist.name}</strong></span>
-          <span className="listening-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <p className="listening-status">Sample listening data · Preview</p>
+      <span className="listening-status">Sample listening data</span>
     </section>
   );
 }

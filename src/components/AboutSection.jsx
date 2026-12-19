@@ -6,14 +6,11 @@ export default function AboutSection() {
   return (
     <section id="about" className="about-section">
       <div className="about-photo">
-        <div className="about-portrait">
-          <div className="about-photo-frame" data-cursor-reveal="image">
-            {SITE.profilePhoto ? <img src={SITE.profilePhoto} alt={SITE.name} /> : <span>{SITE.monogram}</span>}
-          </div>
-          {SITE.profileCaption && <p className="about-photo-caption" data-cursor-reveal="text">{SITE.profileCaption}</p>}
-          <PhotoGreeting />
+        <div className="about-photo-frame" data-cursor-reveal="image">
+          {SITE.profilePhoto ? <img src={SITE.profilePhoto} alt={SITE.name} /> : <span>{SITE.monogram}</span>}
         </div>
-        <ListeningPlaque />
+        {SITE.profileCaption && <p className="about-photo-caption" data-cursor-reveal="text">{SITE.profileCaption}</p>}
+        <PhotoGreeting />
       </div>
       <div className="about-copy">
         <div className="about-name-heading" data-cursor-reveal="text">
@@ -36,6 +33,7 @@ export default function AboutSection() {
           </>}</p>
         ))}
         <AboutExtras />
+        <ListeningPlaque />
       </div>
     </section>
   );

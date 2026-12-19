@@ -1,21 +1,12 @@
 .listening-plaque {
   width: 300px;
   max-width: 100%;
-  margin-top: 28px;
-  padding: 14px;
-  border: 1px solid #e7ded5;
-  border-radius: 15px;
-  background: #fffdfa;
+  margin: 14px 0 0 auto;
   color: var(--zinc-700);
-  box-shadow: 0 2px 8px #3d281708;
 }
-.listening-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-.listening-header h3 { font-size: 17px; line-height: 1.2; font-weight: 500; }
-.listening-period { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(2, 1fr); padding: 2px; border: 1px solid #e9e1d8; border-radius: 999px; corner-shape: round; background: #f4f1ec; }
-.listening-period-pill { position: absolute; z-index: -1; inset: 2px auto 2px 2px; width: calc(50% - 2px); border-radius: 999px; corner-shape: round; background: #fff; box-shadow: 0 1px 3px #29190912; transition: transform var(--motion-move) var(--motion-in-out); }
-.listening-period[data-period="month"] .listening-period-pill { transform: translateX(100%); }
-.listening-period button { padding: 5px 8px; border: 0; border-radius: 999px; corner-shape: round; background: transparent; color: var(--zinc-500); font-size: 11px; line-height: 1.4; cursor: pointer; }
-.listening-period button[aria-pressed="true"] { color: var(--brown-600); }
+.listening-period { display: flex; align-items: center; gap: 9px; margin-bottom: 4px; }
+.listening-period button { padding: 3px 0; border: 0; background: transparent; color: var(--zinc-500); font-size: 11px; line-height: 1.4; cursor: pointer; }
+.listening-period button[aria-pressed="true"] { color: var(--brown-600); text-decoration: underline; text-underline-offset: 3px; }
 .listening-track { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; align-items: center; }
 .listening-turntable {
   position: relative;
@@ -39,23 +30,15 @@
 .vinyl-tonearm { transform-origin: 137px 23px; transition: transform var(--motion-move) var(--motion-in-out); }
 .listening-turntable:is(:hover, :focus-visible) .vinyl-record { animation-play-state: running; }
 .listening-turntable:is(:hover, :focus-visible) .vinyl-tonearm { transform: rotate(7deg); }
-.listening-track-copy { display: flex; flex-direction: column; min-width: 0; gap: 3px; animation: listeningFade var(--motion-enter) var(--motion-out) both; }
+.listening-track-copy { display: flex; flex-direction: column; min-width: 0; gap: 3px; }
 .listening-label { display: block; font-size: 11px; line-height: 1.35; color: var(--zinc-500); }
 .listening-track-title { color: var(--zinc-800); font-weight: 600; font-size: 14px; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
 .listening-track-artist { color: var(--zinc-500); font-size: 12px; line-height: 1.4; }
 .listening-open { margin-top: 3px; font-size: 11px; font-weight: 500; align-self: start; color: var(--brown-500); }
-.listening-artist { margin-top: 15px; padding-top: 12px; border-top: 1px solid #e9e1d8; animation: listeningFade var(--motion-enter) var(--motion-out) both; }
-.listening-artist a { display: flex; align-items: center; gap: 10px; color: var(--zinc-700); }
-.listening-artist img { width: 38px; height: 38px; flex: none; border-radius: 50%; corner-shape: round; object-fit: cover; }
-.listening-artist strong { font-size: 13px; font-weight: 500; }
-.listening-arrow { margin-left: auto; font-size: 16px; color: var(--brown-500); }
-.listening-status { margin-top: 9px; color: var(--zinc-500); font-size: 10px; line-height: 1.4; }
+.listening-status { display: block; margin-top: 8px; color: var(--zinc-500); font-size: 10px; line-height: 1.4; }
 @keyframes vinylRotation { to { transform: rotate(360deg); } }
-@keyframes listeningFade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 @media (max-width: 900px) {
-  .site-main .about-photo { display: contents; }
-  .about-portrait { order: 1; width: min(320px, 100%); margin-top: 24px; }
-  .listening-plaque { order: 3; margin-top: 0; width: min(320px, 100%); }
+  .listening-plaque { margin: 18px 0 0; width: min(300px, 100%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .listening-plaque * { animation: none; transition: none; }

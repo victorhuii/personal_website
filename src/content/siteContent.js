@@ -269,11 +269,9 @@ export const QUOTES = [
 export const LISTENING_PREVIEW = {
   week: {
     track: { title: "Chest Pain (I Love)", artist: "Malcolm Todd", cover: "/shelf/track-chest-pain.jpg", url: "https://open.spotify.com/track/3gPYoFtn70aTgl546XVSET" },
-    artist: { name: "keshi", image: "/shelf/artist-keshi.jpg", url: "https://open.spotify.com/artist/3pc0bOVB5whxmD50W79wwO" },
   },
   month: {
     track: { title: "That's What I Like", artist: "Bruno Mars", cover: "/shelf/track-thats-what-i-like.jpg", url: "https://open.spotify.com/track/0KKkJNfGyhkQ5aFogxQAPU" },
-    artist: { name: "Bruno Mars", image: "/shelf/artist-bruno-mars.jpg", url: "https://open.spotify.com/artist/0du5cEVh5yTK9QJze8zA0C" },
   },
 };
 
