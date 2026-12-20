@@ -4,6 +4,7 @@ const categories = [
   ["software-engineering", "Software Engineering"],
   ["data-science", "Data Science"],
   ["quant", "Quant"],
+  ["creative-coding", "Creative Coding"],
 ];
 
 const featured = projects.filter(project => project.featured).sort((a, b) => a.featured - b.featured);

@@ -14,7 +14,7 @@ test("every experience has a work category and a visible date range", () => {
 test("portfolio groups contain each project once with evidence and a local image", () => {
   const [featured, ...categories] = groups;
   assert.equal(featured.projects.length, 3);
-  assert.deepEqual(categories.map(group => group.title), ["Software Engineering", "Data Science", "Quant"]);
+  assert.deepEqual(categories.map(group => group.title), ["Software Engineering", "Data Science", "Quant", "Creative Coding"]);
   const projects = groups.flatMap(group => group.projects);
   assert.equal(new Set(projects.map(project => project.id)).size, projects.length);
   assert.ok(projects.length > featured.projects.length);

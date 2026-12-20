@@ -1,5 +1,67 @@
 [
   {
+    "id": "student-performance-ml",
+    "title": "Student Performance ML",
+    "summary": "Predicting final student grades with regression and tree ensembles, with an evaluation of at-risk flagging thresholds.",
+    "category": "Data Science",
+    "role": "UC Berkeley IEOR 142A group project (Fall 2026)",
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "pandas",
+      "NumPy",
+      "Jupyter"
+    ],
+    "problem": "How well can final grades be predicted from student background and behavior, and how does access to earlier grades affect the prediction error?",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Our five-person team compared a mean baseline, linear regression, regression tree, random forest, and gradient boosting on 649 Portuguese-course records. We also assessed feature importance, subgroup errors, and thresholds for flagging at-risk students."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "Both experiments use the same 519 training students, 130 held-out students, and five training cross-validation folds. Preprocessing is fit within each fold, and the preferred models are selected before test evaluation. Experiment A excludes earlier grades; Experiment B includes first- and second-period grades."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "The selected random forest achieved 2.778 test RMSE in final-grade points without earlier grades. With earlier grades, the selected gradient booster achieved 1.259 test RMSE. Linear regression had the lowest held-out RMSE in Experiment B (1.215), while gradient boosting remained the cross-validation choice.",
+          "This is a predictive study of two Portuguese schools. Predictors without prior grades can still be collected during the course, and associations do not establish causation. Subgroup and at-risk analyses are exploratory."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/student-performance-ml"
+      },
+      {
+        "label": "Evaluation results",
+        "href": "https://github.com/victorhuii/student-performance-ml/blob/main/results/modeling/final_comparison_display.csv"
+      },
+      {
+        "label": "Dataset (CC BY 4.0)",
+        "href": "https://doi.org/10.24432/C5TG7T"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/student-performance-ml.webp",
+      "alt": "Bar charts comparing cross-validation and held-out RMSE for five grade-prediction models with and without earlier grades"
+    },
+    "coverCaption": "Model comparison from the project. Dataset: Paulo Cortez, Student Performance (2008), UCI Machine Learning Repository, CC BY 4.0.",
+    "gallery": [
+      {
+        "image": "/projects/catalog/student-performance-importance.webp",
+        "alt": "Permutation feature importance for the two selected grade-prediction models",
+        "caption": "Feature importance for the preferred random forest and gradient boosting models. Data: UCI Student Performance, CC BY 4.0."
+      }
+    ]
+  },
+  {
     "id": "scene-ledger",
     "title": "SceneLedger",
     "summary": "Versioned Sentinel-2 catalog search with exact polygon intersection, snapshot-bound pagination and verifiable page receipts.",
@@ -1132,7 +1194,7 @@
     "id": "echo-canvas-lab",
     "title": "Echo Canvas Lab",
     "summary": "A local spatial-audio workbench with deterministic geometry, doorway routing, and revision-safe WebAudio controls.",
-    "category": "Software Engineering",
+    "category": "Creative Coding",
     "role": "Independent educational recreation",
     "stack": [
       "JavaScript",
@@ -1500,6 +1562,133 @@
         "image": "/projects/catalog/gridcrosswalk-mobile.webp",
         "alt": "GridCrosswalk mobile interface",
         "caption": "Recorded walkthrough on a mobile viewport."
+      }
+    ]
+  },
+  {
+    "id": "vic-cams",
+    "title": "Victor Studio",
+    "summary": "A browser-based film photography studio with photo editing, photobooths, and an Instagram grid planner.",
+    "category": "Creative Coding",
+    "role": "Original implementation",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Canvas",
+      "WebRTC",
+      "Supabase"
+    ],
+    "problem": "Film-inspired photo edits and photobooth strips often require separate tools. Victor Studio combines those workflows in one browser application.",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built analog-inspired film presets, editable Polaroid frames, batch photo processing, a local photobooth, and a remote two-person photobooth. The Instagram planner lets users rearrange photos and export the ordered files as a ZIP."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "Canvas handles image processing and exports on the client. The remote booth uses WebRTC for media, encrypted room signaling, shared capture times, and acknowledged settings revisions. An IndexedDB session gallery supports optional owner-managed private Supabase backups."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "Film Studio, local photobooth, and planner support a local workflow. Remote rooms and cloud backups require configuration. The repository documents storage, session lifecycle, and the limitations of permanent owner backups."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/vic-cams"
+      },
+      {
+        "label": "Setup and architecture",
+        "href": "https://github.com/victorhuii/vic-cams/blob/main/README.md"
+      },
+      {
+        "label": "Custom film presets",
+        "href": "https://github.com/victorhuii/vic-cams/blob/main/docs/custom-film-presets.md"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/vic-cams.webp",
+      "alt": "Victor Studio homepage with Film Studio and Photobooth illustrated cards"
+    },
+    "coverCaption": "Actual local preview of the application using its bundled example images.",
+    "gallery": [
+      {
+        "image": "/projects/catalog/vic-cams-film.webp",
+        "alt": "Film Studio editor showing a landscape photo, film simulation presets, and crop controls",
+        "caption": "Film editing with a bundled example photo."
+      },
+      {
+        "image": "/projects/catalog/vic-cams-booth.webp",
+        "alt": "Photobooth interface showing a photo-strip preview, local and remote room modes, and frame choices",
+        "caption": "Photobooth frame and capture setup using bundled examples."
+      }
+    ]
+  },
+  {
+    "id": "pastel-bouquet",
+    "title": "Pastel Bouquet",
+    "summary": "A deterministic Canvas 2D animation that paints a textured bouquet in roughly 8.6 seconds using over 280,000 pigment strokes.",
+    "category": "Creative Coding",
+    "role": "Rendering implementation inspired by a reference artwork",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Canvas 2D",
+      "requestAnimationFrame"
+    ],
+    "problem": "How can a textured painting emerge naturally through individual marks while preserving consistent timing and repeatable results?",
+    "sections": [
+      {
+        "label": "What I built",
+        "paragraphs": [
+          "Built a progressive painter that samples a reference image and creates four coarse-to-fine passes of irregular pigment marks. The finished canvas stays visible and can be replayed by click, touch, or keyboard."
+        ]
+      },
+      {
+        "label": "Architecture and trade-offs",
+        "paragraphs": [
+          "Gaussian luminance and structure-tensor gradients guide stroke orientation. Seeded procedural brush textures and cached sprites render the marks. Playback uses elapsed timestamps so slower frames catch up, with rendering paused once all marks have been painted."
+        ]
+      },
+      {
+        "label": "Results and scope",
+        "paragraphs": [
+          "The repository records 280,427 strokes, an 8,566 ms scheduled duration, and an observed completion of 8,625.9 ms in a local Chrome test. Pixel-identical replay and desktop/mobile browser checks passed.",
+          "Timing varies by device and the artwork is derived from a supplied visual reference by @BUILDMERI. Exact original stroke paths are unavailable."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/victorhuii/pastel-bouquet"
+      },
+      {
+        "label": "Verification results",
+        "href": "https://github.com/victorhuii/pastel-bouquet/blob/main/verification-results.md"
+      },
+      {
+        "label": "Artwork reference",
+        "href": "https://www.instagram.com/reel/DeiSxSLImXB/"
+      }
+    ],
+    "cover": {
+      "image": "/projects/catalog/pastel-bouquet.webp",
+      "alt": "Three actual screenshots of the bouquet renderer progressing from coarse pigment shapes to a detailed pastel painting"
+    },
+    "coverCaption": "Actual canvas captures during playback. Artwork reference: @BUILDMERI, as documented in the project repository.",
+    "gallery": [
+      {
+        "image": "/projects/catalog/pastel-bouquet-final.webp",
+        "alt": "Completed textured pastel bouquet generated by the Canvas renderer",
+        "caption": "Final rendered painting. Artwork reference: @BUILDMERI."
       }
     ]
   }
