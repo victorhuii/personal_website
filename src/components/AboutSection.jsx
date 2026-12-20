@@ -19,7 +19,6 @@ export default function AboutSection() {
             {SITE.about.education}
           </span>
         </div>
-        <AboutExtras />
       </div>
       <div className="about-photo">
         <div className="about-photo-frame" data-cursor-reveal="image">
@@ -34,6 +33,7 @@ export default function AboutSection() {
             {paragraph.before}<a href={paragraph.linkUrl} target="_blank" rel="noreferrer">{paragraph.linkText}</a>{paragraph.after}
           </>}</p>
         ))}
+        <AboutExtras />
       </div>
     </section>
   );

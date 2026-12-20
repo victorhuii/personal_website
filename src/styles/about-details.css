@@ -120,7 +120,7 @@
 @keyframes aboutHeaderMistEnter { from { opacity: 0; } to { opacity: 1; } }
 
 
-/* Keep the portrait and biography on one editorial grid. Links come first on phones. */
+/* Keep the portrait, biography and professional links on one editorial grid. */
 .site-main .about-section { grid-template-columns: minmax(200px, 300px) minmax(0, 72ch); grid-template-areas: "photo intro" "photo bio"; gap: 0 clamp(30px, 5vw, 68px); justify-content: center; }
 .site-main .about-introduction { grid-area: intro; padding-top: 14px; }
 .site-main .about-biography { grid-area: bio; padding-top: 0; }
@@ -128,8 +128,7 @@
 .site-main .about-photo-frame { width: 100%; height: auto; aspect-ratio: 3 / 4; }
 .about-copy .about-name-heading h1 { color: var(--zinc-700); line-height: 1.2; }
 .about-introduction .about-meta { margin-bottom: 10px; }
-.about-introduction .about-extras { margin-top: 0; }
-.about-introduction .recruiter-links { margin-bottom: 18px; }
+.about-biography .recruiter-links { margin-bottom: 0; }
 .about-biography p { font-size: 16px; line-height: 1.65; margin-bottom: 16px; }
 .photo-greeting { margin-top: 36px; }
 @media (min-width: 1440px) { .site-main .about-photo { left: -12px; } }
@@ -139,7 +138,6 @@
   .site-main .about-photo { order: 1; width: min(220px, 82%); align-self: center; margin-top: 0; }
   .site-main .about-biography { order: 2; }
   .photo-greeting { margin-top: 24px; }
-  .about-introduction .recruiter-links { margin-bottom: 0; }
 }
 
 @media (max-width: 600px) {
