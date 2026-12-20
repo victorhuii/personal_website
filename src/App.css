@@ -746,8 +746,8 @@ a.shelf-source:hover { color: var(--brown-500); }
 /* Give small screens a readable, wrapping navigation and safe page gutters. */
 @media (max-width: 800px) {
   .site-main .section-nav-wrap { top: 0; padding-block: 8px; background: var(--white); }
-  .site-main .segmented { display: flex; flex-wrap: wrap; border-radius: var(--r-lg); gap: 2px; overflow: visible; }
-  .site-main .seg { padding: 8px 10px; min-height: 44px; }
+  .site-main .segmented { display: flex; flex-wrap: wrap; justify-content: center; border-radius: var(--r-lg); gap: 2px; overflow: visible; }
+  .site-main .seg { padding: 8px 6px; min-height: 44px; font-size: 13px; }
 }
 @media (max-width: 480px) {
   .site-heading .compact-topbar { height: auto; min-height: 0; display: grid; gap: 8px; }

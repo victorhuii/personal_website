@@ -71,8 +71,8 @@
 }
 
 @keyframes motionRowIn {
-  from { opacity: 0; transform: translateY(5px); clip-path: inset(0 0 20% 0); }
-  to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0% 0); }
+  from { opacity: 0; transform: translateY(5px);  }
+  to { opacity: 1; transform: translateY(0);  }
 }
 
 @media (prefers-reduced-motion: reduce) {

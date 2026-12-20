@@ -34,12 +34,12 @@ export default function useContentTransition(contentRef) {
     flushSync(update);
     const timing = motionSettings();
     const outgoing = snapshot.animate([
-      { opacity: 1, transform: "translate(0,0)", filter: "blur(0px)" },
-      { opacity: 0, transform: "translate(-6px,-2px)", filter: "blur(2px)" },
+      { opacity: 1, transform: "translate(0,0)" },
+      { opacity: 0, transform: "translate(-6px,-2px)" },
     ], { duration: timing.exit, easing: timing.inOut, fill: "both" });
     const incoming = contentRef.current.animate([
-      { opacity: 0, transform: "translate(8px,2px)", clipPath: "inset(0 0 6% 0)" },
-      { opacity: 1, transform: "translate(0,0)", clipPath: "inset(0 0 0% 0)" },
+      { opacity: 0, transform: "translate(8px,2px)" },
+      { opacity: 1, transform: "translate(0,0)" },
     ], { duration: timing.enter, easing: timing.out });
     outgoing.onfinish = () => snapshot.remove();
     cleanupRef.current = () => { outgoing.cancel(); incoming.cancel(); snapshot.remove(); };

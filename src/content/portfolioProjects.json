@@ -753,7 +753,7 @@
     "coverCaption": "Actual interface screenshot. NASA/JPL-Caltech; AI4Mars.",
     "featured": 1,
     "featuredCover": {
-      "image": "/projects/mars-terrain/terrain-result.png",
+      "image": "/projects/mars-terrain/terrain-result.webp",
       "alt": "Mars rover image alongside a predicted terrain mask and overlay, from the running application."
     },
     "featuredResult": "65.8% mean IoU on the frozen expert test",

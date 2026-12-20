@@ -112,7 +112,7 @@ function PolaroidCard({ photo, index, onOpen }) {
       <figure className="polaroid-content">
         <div className="polaroid-photo" style={photo.ratio ? { aspectRatio: photo.ratio, height: "auto" } : undefined}>
           <div className="polaroid-image">
-            {photo.src ? <img src={photo.src} alt={photo.caption} loading="lazy" style={{ objectPosition: photo.position || "center", objectFit: photo.fit || "cover", transform: photo.zoom ? `scale(${photo.zoom})` : undefined, transformOrigin: photo.zoomOrigin }} /> :
+            {photo.src ? <img src={photo.thumbnail || photo.src} alt={photo.caption} loading="lazy" decoding="async" style={{ objectPosition: photo.position || "center", objectFit: photo.fit || "cover", transform: photo.zoom ? `scale(${photo.zoom})` : undefined, transformOrigin: photo.zoomOrigin }} /> :
               <div className="polaroid-placeholder" aria-label="Photo placeholder"><span>✳</span><small>Photo coming soon</small></div>}
           </div>
           {photo.src && <button type="button" className="polaroid-open" aria-label={`View full image: ${photo.caption}`} onClick={event => onOpen(photo, event.currentTarget)} />}

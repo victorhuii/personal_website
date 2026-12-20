@@ -23,7 +23,7 @@ export default function AboutSection() {
       </div>
       <div className="about-photo">
         <div className="about-photo-frame" data-cursor-reveal="image">
-          {SITE.profilePhoto ? <img src={SITE.profilePhoto} alt={SITE.name} /> : <span>{SITE.monogram}</span>}
+          {SITE.profilePhoto ? <img src={SITE.profilePhoto} alt={SITE.name} decoding="async" fetchPriority="high" /> : <span>{SITE.monogram}</span>}
         </div>
         {SITE.profileCaption && <p className="about-photo-caption" data-cursor-reveal="text">{SITE.profileCaption}</p>}
         <PhotoGreeting />

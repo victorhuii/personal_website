@@ -11,6 +11,7 @@
   corner-shape: round;
   background: var(--brown-50);
   box-shadow: var(--shadow-default);
+  transform-origin: top left;
   pointer-events: none;
   opacity: 0;
 }

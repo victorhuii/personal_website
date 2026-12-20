@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../styles/googly-cursor.css";
 
 /*
@@ -19,6 +19,15 @@ Inner dot:
 export default function GooglyCursor() {
   const cursorRef = useRef(null);
   const dotRef = useRef(null);
+  const [nativeCursor, setNativeCursor] = useState(() =>
+    window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches
+  );
+  useEffect(() => {
+    const query = window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)");
+    const update = () => setNativeCursor(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const cursor = cursorRef.current;
@@ -26,11 +35,7 @@ export default function GooglyCursor() {
 
     if (!cursor || !dot) return;
 
-    if (
-      window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
+    if (nativeCursor) return;
 
     const page = document.documentElement;
 
@@ -113,7 +118,7 @@ export default function GooglyCursor() {
 
     function handleMove(event) {
       const target = event.target instanceof Element ? event.target : null;
-      if (event.pointerType === "touch" || target?.closest('input, textarea, [contenteditable], .work-prose, .about-copy > p, .project-study-section p, dialog[open]')) {
+      if (event.pointerType === "touch" || target?.closest('input, textarea, select, a, button, summary, [contenteditable], .work-prose, .about-copy > p, .project-study-section p, dialog[open]')) {
         handleLeave();
         return;
       }
@@ -183,6 +188,8 @@ export default function GooglyCursor() {
       cursor.style.opacity = "0";
 
       started = false;
+      dotX = dotY = velocityX = velocityY = 0;
+      dot.setAttribute("transform", "translate(0 0)");
       cancelAnimationFrame(frame);
       frame = 0;
     }
@@ -309,7 +316,7 @@ export default function GooglyCursor() {
         handleLeave
       );
     };
-  }, []);
+  }, [nativeCursor]);
 
   return (
     <span

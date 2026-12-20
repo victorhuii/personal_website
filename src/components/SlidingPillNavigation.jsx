@@ -50,8 +50,8 @@ export default function SlidingPillNavigation({ page }) {
           const centerX = from.x + from.width / 2 + (to.x + to.width / 2 - from.x - from.width / 2) * progress;
           const centerY = from.y + from.height / 2 + (to.y + to.height / 2 - from.y - from.height / 2) * progress;
           return {
-            transform: `translate(${centerX - width / 2}px, ${centerY - height / 2}px)`,
-            width: `${width}px`, height: `${height}px`, offset: progress,
+            transform: `translate(${centerX - width / 2}px, ${centerY - height / 2}px) scale(${width / to.width}, ${height / to.height})`,
+            offset: progress,
           };
         });
         const timing = motionSettings();

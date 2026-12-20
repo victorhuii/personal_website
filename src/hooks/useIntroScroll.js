@@ -5,18 +5,19 @@ export default function useIntroScroll(page, onComplete) {
   const destinationRef = useRef(null);
   const finishedRef = useRef(false);
   const startingRef = useRef(false);
-  const [entering, setEntering] = useState(false);
+  const [entry, setEntry] = useState({ page, entering: false });
+  const entering = entry.page === page && entry.entering;
+  if (entry.page !== page) setEntry({ page, entering: false });
 
   const enterSite = () => {
     if (page !== "intro" || startingRef.current) return;
     startingRef.current = true;
-    setEntering(true);
+    setEntry({ page, entering: true });
   };
 
   useLayoutEffect(() => {
     if (page !== "intro") {
       startingRef.current = false;
-      setEntering(false);
       if (finishedRef.current && page === "about") {
         finishedRef.current = false;
         // Removing the intro also removes its height. Reset before the next paint.

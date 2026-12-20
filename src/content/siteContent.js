@@ -7,7 +7,7 @@ export const SITE = {
   // Add or reorder roles here to change the typing animation.
   tagline: ["Software Engineer", "Data Analyst", "Data Engineer", "Full Stack Developer", "ML Engineer"],
   email: "victorhui94@gmail.com",
-  profilePhoto: "/victor-profile.jpg",
+  profilePhoto: "/victor-profile-preview.webp",
   profileCaption: "",
   resumes: [
     { label: "SWE Resume", href: "/resumes/victor-resume-swe.pdf" },
@@ -212,10 +212,10 @@ export const COMMUNITIES = [
     instagramUrl: "https://www.instagram.com/calhacks/",
     description: "I’m a Sponsorship Director with Hackathons @ Berkeley.",
     photos: [
-      { id: "hack-1", src: "/communities/hackathons/group.jpg", caption: "Cal Hacks 13.0 Team", fit: "contain", ratio: "5777 / 3851" },
-      { id: "hack-2", src: "/communities/hackathons/venue.jpg", caption: "Cal Hacks 13.0 · Palace of Fine Arts", fit: "contain", ratio: "3600 / 2400" },
-      { id: "hack-3", src: "/communities/hackathons/sponsor-team.jpeg", caption: "AI Hackathon 26 Sponsor Team", fit: "contain", ratio: "5712 / 4284" },
-      { id: "hack-4", src: "/communities/hackathons/lake-shasta.jpeg", caption: "Retreat at Lake Shasta", fit: "contain", ratio: "3000 / 4032" },
+      { id: "hack-1", src: "/communities/hackathons/group.jpg", thumbnail: "/communities/hackathons/group-preview.webp", caption: "Cal Hacks 13.0 Team", fit: "contain", ratio: "5777 / 3851" },
+      { id: "hack-2", src: "/communities/hackathons/venue.jpg", thumbnail: "/communities/hackathons/venue-preview.webp", caption: "Cal Hacks 13.0 · Palace of Fine Arts", fit: "contain", ratio: "3600 / 2400" },
+      { id: "hack-3", src: "/communities/hackathons/sponsor-team.jpeg", thumbnail: "/communities/hackathons/sponsor-team-preview.webp", caption: "AI Hackathon 26 Sponsor Team", fit: "contain", ratio: "5712 / 4284" },
+      { id: "hack-4", src: "/communities/hackathons/lake-shasta.jpeg", thumbnail: "/communities/hackathons/lake-shasta-preview.webp", caption: "Retreat at Lake Shasta", fit: "contain", ratio: "3000 / 4032" },
     ],
   },
   {

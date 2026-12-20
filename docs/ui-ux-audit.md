@@ -296,3 +296,27 @@ Run the existing checks before reporting the result.
 
 The changes in this file are recommendations for review. The website source, existing assets, skills installation and deployment were untouched during the audit.
 
+
+## 9. Implementation and verification
+
+The approved design was implemented in five commits. The professional pages share the existing Figtree type, brown accent, consistent text roles, spacing and radius tokens. The ASCII bridge, portfolio paintings, polaroids and gallery layout retain their visual identity.
+
+| Change | Result |
+| --- | --- |
+| Navigation and cursor reveals | Content is visible from the first render. Navigation remains usable on narrow screens, with one decorative cursor sequence per page visit cycle and reduced-motion support. |
+| Featured projects | MarsTerrain leads with actual segmentation output, the 65.8% mean IoU result and direct links. All 24 projects remain available. |
+| Work and About | Work cards display roles and summaries. One visible company preview can play at a time, with a pause control. Résumé and professional links appear before the portrait on mobile. |
+| Personal sections | Community photo layout and captions adapt to screen size. Pagination appears when there is a second page. Quotes have a consistent paper treatment, Shelf headings are plain, and photography controls are readable. |
+| Performance and motion | The navigation indicator animates with transforms. Detail changes use short overlapping opacity and translation transitions. The ring cursor falls back to the native cursor on interactive controls and honors changes to reduced-motion settings. |
+
+The five large display photos use lossless WebP encoding after downsampling to a maximum dimension of 1,200 pixels. All original assets remain available, and the community lightbox opens the original. The decoded WebP previews were checked against the resized source pixels. The MarsTerrain screenshot uses a full-resolution, pixel-identical WebP preview.
+
+| Asset | Original transfer | Display transfer |
+| --- | ---: | ---: |
+| About portrait | 5.47 MB | 0.87 MB |
+| Four Hackathons photographs | 15.05 MB | 4.18 MB |
+| MarsTerrain result screenshot | 1.08 MB | 0.64 MB |
+
+Local production-preview checks passed on Chromium at 320, 390, 768, 1024, 1440 and 1728 px, and on Playwright WebKit at 390 and 1440 px. The checks included navigation, layout overflow, project and photo dialogs, keyboard selection, focus restoration, gallery filters, archive disclosure, preview playback and reduced motion. The axe-core WCAG A/AA scan reported no violations on the eight tested routes in Chromium. The six repository tests, production build, hosting validation and lint all passed.
+
+The image transfer measurements come from the local browser and asset files. A throttled mobile Chromium run also confirmed delivery of the smaller display assets. Field Core Web Vitals and usability feedback from independent visitors have yet to be measured. The photography gallery currently contains credited sample photographs pending Victor's own photography collection.
