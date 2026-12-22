@@ -29,12 +29,11 @@ export const SITE = {
     location: "Bay Area · University of California, Berkeley",
     education: "B.A. Data Science & Business and Industrial Analytics",
     paragraphs: [
-      "I love exploring the intersection of data science and software engineering, and applying both to fields like healthcare and seismology to make a meaningful impact on people's lives.",
-      "I learn by building projects with new technologies and seeing ideas come to life. I'm especially interested in how AI can elevate human productivity, where its limitations lie, and how we can push beyond them.",
-      "I hope to build for causes I believe in, learn from people solving meaningful problems at scale, and turn ambitious ideas into things people can use.",
+      "I love exploring the intersection of data science and software engineering. In the past, I’ve applied these interests to healthcare and seismology, from building tools for cancer researchers to analyzing seismic data.",
+      "Currently, I’m a lead data analyst at UC Berkeley. I learn by building projects with new technologies, and I’m especially interested in how AI can elevate human productivity, where its limits lie, and how we can push beyond them.",
+      "In the future, I hope to build for causes I believe in, learn from people solving meaningful problems at scale, and turn ambitious ideas into things people can use.",
       "Outside of work, you'll find me playing badminton, fishing, lifting, DJing, cooking and baking, hosting dinner nights with friends, and eating lots of good food.",
       "On campus, I'm actively involved with 2 student organizations: Web Development @ Berkeley as a Software Engineer and Hackathons @ Berkeley as a Sponsorship Director.",
-      "Three words to describe me: analytical, purposeful, proactive.",
     ],
   },
   communitiesSubtitle: "The people who make it all worth it ♡",
@@ -197,10 +196,10 @@ export const COMMUNITIES = [
     instagramUrl: "https://www.instagram.com/webatberkeley/",
     description: "I’m a software engineer with Web Development @ Berkeley.",
     photos: [
-      { id: "wdb-1", src: "/communities/wdb/fa25-photoshoot.jpg", caption: "FA25 Club Photoshoot", fit: "contain", ratio: "6000 / 3376" },
-      { id: "wdb-2", src: "/communities/wdb/sp26-lineage.jpg", caption: "SP26 Head of Lineage", fit: "contain", ratio: "3 / 4" },
-      { id: "wdb-3", src: "/communities/wdb/sp25-ski-trip.jpg", caption: "Spring 25 Ski Trip", fit: "contain", ratio: "4 / 3", zoom: 1.1, zoomOrigin: "50% 0%" },
-      { id: "wdb-4", src: "/communities/wdb/fa24-retreat.jpg", caption: "FA24 Retreat", fit: "contain", ratio: "3 / 4" },
+      { id: "wdb-1", src: "/communities/wdb/fa25-photoshoot.jpg", thumbnail: "/communities/wdb/fa25-photoshoot-preview.webp", caption: "FA25 Club Photoshoot", fit: "contain", ratio: "6000 / 3376" },
+      { id: "wdb-2", src: "/communities/wdb/sp26-lineage.jpg", thumbnail: "/communities/wdb/sp26-lineage-preview.webp", caption: "SP26 Head of Lineage", fit: "contain", ratio: "3 / 4" },
+      { id: "wdb-3", src: "/communities/wdb/sp25-ski-trip-sdr.webp", thumbnail: "/communities/wdb/sp25-ski-trip-preview.webp", caption: "Spring 25 Ski Trip", fit: "contain", ratio: "4 / 3", zoom: 1.1, zoomOrigin: "50% 0%" },
+      { id: "wdb-4", src: "/communities/wdb/fa24-retreat.jpg", thumbnail: "/communities/wdb/fa24-retreat-preview.webp", caption: "FA24 Retreat", fit: "contain", ratio: "3 / 4" },
     ],
   },
   {
@@ -229,7 +228,7 @@ export const COMMUNITIES = [
     description: "A creative community bringing design, photography, and ideas to life.",
     photos: [
       { id: "innod-1", src: "/communities/innod/mt-tam.jpg", caption: "Mt. Tam", fit: "contain", ratio: "1206 / 1507" },
-      { id: "innod-2", src: "/communities/innod/picnic.jpg", caption: "Picnic", fit: "contain", ratio: "1800 / 1350" },
+      { id: "innod-2", src: "/communities/innod/picnic.jpg", thumbnail: "/communities/innod/picnic-preview.webp", caption: "Picnic", fit: "contain", ratio: "1800 / 1350" },
       { id: "innod-3", src: "/communities/innod/lineage.jpg", caption: "Lineage", fit: "contain", ratio: "585 / 390" },
       { id: "innod-4", src: "/communities/innod/playground.jpg", caption: "Playground", fit: "contain", ratio: "1112 / 1488" },
     ],
@@ -245,9 +244,9 @@ export const COMMUNITIES = [
     description: "A community built around badminton and a shared love of the game.",
     photos: [
       { id: "badminton-1", src: "/communities/cal-badminton/team.jpg", caption: "Team", fit: "contain", ratio: "1170 / 780" },
-      { id: "badminton-2", src: "/communities/cal-badminton/stanford-meet.jpg", caption: "Stanford Meet", fit: "contain", ratio: "1800 / 1200" },
+      { id: "badminton-2", src: "/communities/cal-badminton/stanford-meet.jpg", thumbnail: "/communities/cal-badminton/stanford-meet-preview.webp", caption: "Stanford Meet", fit: "contain", ratio: "1800 / 1200" },
       { id: "badminton-3", src: "/communities/cal-badminton/ucsd-ucla-meets.svg", caption: "UCSD & UCLA Meets", fit: "contain", ratio: "1200 / 1500" },
-      { id: "badminton-4", src: "/communities/cal-badminton/retreat.jpg", caption: "Retreat", fit: "contain", ratio: "1800 / 1350" },
+      { id: "badminton-4", src: "/communities/cal-badminton/retreat.jpg", thumbnail: "/communities/cal-badminton/retreat-preview.webp", caption: "Retreat", fit: "contain", ratio: "1800 / 1350" },
     ],
   },
 ];

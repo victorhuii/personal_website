@@ -178,7 +178,7 @@ export function CommunitiesSection({ archiveOpen, onArchiveChange }) {
   const archiveBodyRef = useRef(null);
   const toggleArchive = useDisclosureMotion(archiveRef, archiveBodyRef, archiveOpen, onArchiveChange);
   return (
-    <section id="community" className="communities-section"><Reveal>
+    <section id="community" className="communities-section">
       <h2 className="h2" data-cursor-reveal="text">My Communities</h2>
       <p className="section-sub" data-cursor-reveal="text">{SITE.communitiesSubtitle}</p>
       <div className="community-stories">
@@ -193,7 +193,7 @@ export function CommunitiesSection({ archiveOpen, onArchiveChange }) {
           </div>
         </details>
       </div>
-    </Reveal></section>
+    </section>
   );
 }
 

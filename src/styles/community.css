@@ -77,6 +77,7 @@
   background: transparent;
   box-shadow: none;
   transform: none;
+  transition: none;
 }
 .communities-section .polaroid-card + .polaroid-card { margin-left: -8px; }
 .communities-section .polaroid-card:nth-child(1) { z-index: 1; width: 240px; --offset-y: -14px; }
@@ -86,7 +87,7 @@
 .communities-section .polaroid-card:hover { transform: none; box-shadow: none; }
 .polaroid-content { display: flex; flex-direction: column; gap: 4px; margin: 0; transform: rotate(var(--tilt)); transition: transform 240ms cubic-bezier(.2,.7,.2,1); }
 .polaroid-photo { position: relative; height: 240px; transition: transform 200ms ease; }
-.polaroid-photo::before { content: ""; position: absolute; inset: -8px; border: 1px solid #f4f4f5; border-radius: 2px; background: #fff; box-shadow: 0 2px 7px #18181b14, 0 12px 24px #18181b12; transition: box-shadow 240ms ease; }
+.polaroid-photo::before { content: ""; position: absolute; inset: -8px; border: 1px solid #f4f4f5; border-radius: 2px; background: #fff; box-shadow: 0 2px 7px #18181b14, 0 12px 24px #18181b12; }
 .polaroid-card:nth-child(1) .polaroid-photo { height: 288px; }
 .communities-section .polaroid-image {
   position: relative;

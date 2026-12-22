@@ -594,7 +594,7 @@ section { margin-bottom: 80px; scroll-margin-top: 140px; }
 .site-main .section-nav-wrap { display: none; }
 .site-main section { scroll-margin-top: 100px; }
 .site-main .h2 { font-size: 28px; line-height: 1.25; }
-.site-main :is(#community, #philosophy) > .scroll-reveal > .h2 { font-weight: 600; }
+.site-main #community > .h2, .site-main #philosophy > .scroll-reveal > .h2 { font-weight: 600; }
 .site-main .section-sub { font-size: 16px; line-height: 1.5; }
 .site-main .legend { font-size: 16px; }
 .shelf-collection { scroll-margin-top: 105px; }
