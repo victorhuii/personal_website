@@ -724,7 +724,7 @@ a.shelf-source:hover { color: var(--brown-500); }
 }
 .site-heading .top-links a:hover { color: var(--brown-600); }
 .site-heading .top-links a.active { color: var(--brown-600); }
-.top-links--sliding:not([data-pill-ready]) a.active { background: var(--brown-50); box-shadow: var(--shadow-default); }
+.top-links--sliding:not([data-pill-ready]) a.active { background: var(--white); box-shadow: var(--shadow-default); }
 .site-main .about-photo-frame { transform: rotate(-3deg); }
 .about-cursor-page .site-main .about-section { margin-top: 17px; }
 

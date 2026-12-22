@@ -15,9 +15,11 @@ export default function SlidingPillNavigation({ page }) {
     let animation;
     let positioned = false;
     let disposed = false;
+    let hoveredLink = null;
+    let destination = null;
 
-    const position = (animate = false) => {
-      const selected = nav.querySelector('a[aria-current="page"]');
+    const position = (transition) => {
+      const selected = hoveredLink || nav.querySelector('a[aria-current="page"]');
       if (!selected) { animation?.cancel(); delete nav.dataset.pillReady; positioned = false; return; }
 
       // Capture the visible position before cancelling a move so rapid clicks
@@ -33,14 +35,16 @@ export default function SlidingPillNavigation({ page }) {
         x: selected.offsetLeft, y: selected.offsetTop,
         width: selected.offsetWidth, height: selected.offsetHeight,
       };
+      if (transition && destination && Object.keys(to).every(key => to[key] === destination[key])) return;
+      destination = to;
       animation?.cancel();
       Object.assign(pill.style, {
         transform: `translate(${to.x}px, ${to.y}px)`,
         width: `${to.width}px`, height: `${to.height}px`,
       });
       nav.dataset.pillReady = "true";
-      const distance = Math.hypot(to.x - from.x, to.y - from.y);
-      if (positioned && animate && !media.matches && distance > .5) {
+      const distance = Math.max(Math.hypot(to.x - from.x, to.y - from.y), Math.abs(to.width - from.width), Math.abs(to.height - from.height));
+      if (positioned && transition && !media.matches && distance > .5) {
         const stretch = Math.min(18, distance * .13);
         const frames = Array.from({ length: 9 }, (_, index) => {
           const progress = index / 8;
@@ -55,11 +59,35 @@ export default function SlidingPillNavigation({ page }) {
           };
         });
         const timing = motionSettings();
-        animation = pill.animate(frames, { duration: timing.move, easing: timing.inOut });
+        const hovering = transition === "hover";
+        animation = pill.animate(frames, {
+          duration: hovering ? timing.exit : timing.move,
+          easing: hovering ? timing.out : timing.inOut,
+        });
       }
       positioned = true;
     };
 
+    const hoverLink = event => {
+      if (event.pointerType !== "mouse") return;
+      const link = event.target.closest("a");
+      if (!link || link === hoveredLink) return;
+      hoveredLink = link;
+      position("hover");
+    };
+    const resetHover = () => {
+      if (!hoveredLink) return;
+      hoveredLink = null;
+      position("hover");
+    };
+    const clearTouchHover = event => {
+      if (event.pointerType !== "mouse") resetHover();
+    };
+
+    nav.addEventListener("pointerover", hoverLink);
+    nav.addEventListener("pointerleave", resetHover);
+    nav.addEventListener("pointercancel", resetHover);
+    nav.addEventListener("pointerdown", clearTouchHover);
     moveRef.current = position;
     position();
     const resize = new ResizeObserver(() => position());
@@ -71,6 +99,10 @@ export default function SlidingPillNavigation({ page }) {
 
     return () => {
       disposed = true;
+      nav.removeEventListener("pointerover", hoverLink);
+      nav.removeEventListener("pointerleave", resetHover);
+      nav.removeEventListener("pointercancel", resetHover);
+      nav.removeEventListener("pointerdown", clearTouchHover);
       resize.disconnect();
       media.removeEventListener("change", preferenceChanged);
       animation?.cancel();
@@ -78,7 +110,7 @@ export default function SlidingPillNavigation({ page }) {
     };
   }, []);
 
-  useLayoutEffect(() => { moveRef.current(true); }, [page]);
+  useLayoutEffect(() => { moveRef.current("route"); }, [page]);
 
   return <nav ref={navRef} className="compact-nav top-links top-links--sliding" aria-label="Main navigation"
     data-cursor-reveal="text" data-cursor-key="main-navigation">
