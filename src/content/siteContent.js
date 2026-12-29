@@ -43,6 +43,13 @@ export const SITE = {
 export const TOP_PAGES = ["Work", "Projects", "About", "Portfolio"];
 export const NAV_LINKS = ["Hi!", "Experience", "Community", "Philosophy", "Shelf"];
 
+export const TECHNICAL_SKILLS = [
+  { category: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL"] },
+  { category: "Web development", items: ["React", "Next.js", "Node.js", "FastAPI", "Flask"] },
+  { category: "Data & ML", items: ["Pandas", "scikit-learn", "PyTorch", "TensorFlow", "Tableau"] },
+  { category: "Databases & cloud", items: ["PostgreSQL", "Snowflake", "Firebase", "AWS"] },
+];
+
 // Current roles first, then most recent end date; dates come from the resumes.
 export const EXPERIENCE = [
   {

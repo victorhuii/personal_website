@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { SITE, EXPERIENCE, COMMUNITIES, QUOTES, SHELF_COLLECTIONS } from "../content/siteContent";
+import { SITE, EXPERIENCE, TECHNICAL_SKILLS, COMMUNITIES, QUOTES, SHELF_COLLECTIONS } from "../content/siteContent";
 import Reveal from "./Reveal";
 import ShelfCollection from "./Shelf";
 import InstagramIcon from "./InstagramIcon";
@@ -101,6 +101,17 @@ export function ExperienceSection() {
             </div>
           </div>
         </div>
+      </div>
+      <div className="experience-skills" data-cursor-reveal="text">
+        <h3>Technical skills</h3>
+        <dl>
+          {TECHNICAL_SKILLS.map(({ category, items }) => (
+            <div key={category}>
+              <dt>{category}</dt>
+              <dd>{items.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

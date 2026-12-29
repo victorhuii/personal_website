@@ -86,6 +86,22 @@
 .experience-achievement-list li { position: relative; padding-left: 20px; color: var(--zinc-600); font-size: 14px; line-height: 1.5; }
 .experience-achievement-list li::before { content: "✓"; position: absolute; left: 0; color: var(--brown-500); font-weight: 700; }
 
+.experience-skills {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--zinc-100);
+}
+.experience-skills h3 { margin: 0 0 16px; font-size: 20px; font-weight: 600; color: var(--zinc-700); }
+.experience-skills dl { display: grid; gap: 10px; margin: 0; font-size: 15px; line-height: 1.5; }
+.experience-skills dl > div { display: grid; grid-template-columns: 10rem 1fr; gap: 16px; }
+.experience-skills dt { color: var(--brown-600); font-weight: 600; }
+.experience-skills dd { margin: 0; color: var(--zinc-600); }
+
+@media (max-width: 600px) {
+  .experience-skills dl { gap: 16px; }
+  .experience-skills dl > div { grid-template-columns: 1fr; gap: 2px; }
+}
+
 @keyframes experienceBulletEnter {
   from { opacity: 0; transform: translateX(10px); }
   to { opacity: 1; transform: translateX(0); }
