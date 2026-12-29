@@ -16,11 +16,24 @@ export default function SlidingPillNavigation({ page }) {
     let positioned = false;
     let disposed = false;
     let hoveredLink = null;
+    let gapProgress = 0;
     let destination = null;
 
     const position = (transition) => {
       const selected = hoveredLink || nav.querySelector('a[aria-current="page"]');
       if (!selected) { animation?.cancel(); delete nav.dataset.pillReady; positioned = false; return; }
+
+      const to = {
+        x: selected.offsetLeft, y: selected.offsetTop,
+        width: selected.offsetWidth, height: selected.offsetHeight,
+      };
+      if (gapProgress) {
+        const next = selected.nextElementSibling;
+        to.x += (next.offsetLeft - to.x) * gapProgress;
+        to.width += (next.offsetWidth - to.width) * gapProgress;
+      }
+      if (transition && destination && Object.keys(to).every(key => to[key] === destination[key])) return;
+      destination = to;
 
       // Capture the visible position before cancelling a move so rapid clicks
       // continue from the middle of the slide rather than the previous endpoint.
@@ -31,12 +44,6 @@ export default function SlidingPillNavigation({ page }) {
         y: pillBounds.top - navBounds.top + nav.scrollTop,
         width: pillBounds.width, height: pillBounds.height,
       };
-      const to = {
-        x: selected.offsetLeft, y: selected.offsetTop,
-        width: selected.offsetWidth, height: selected.offsetHeight,
-      };
-      if (transition && destination && Object.keys(to).every(key => to[key] === destination[key])) return;
-      destination = to;
       animation?.cancel();
       Object.assign(pill.style, {
         transform: `translate(${to.x}px, ${to.y}px)`,
@@ -45,24 +52,24 @@ export default function SlidingPillNavigation({ page }) {
       nav.dataset.pillReady = "true";
       const distance = Math.max(Math.hypot(to.x - from.x, to.y - from.y), Math.abs(to.width - from.width), Math.abs(to.height - from.height));
       if (positioned && transition && !media.matches && distance > .5) {
-        const stretch = Math.min(18, distance * .13);
-        const frames = Array.from({ length: 9 }, (_, index) => {
-          const progress = index / 8;
-          const swell = Math.sin(progress * Math.PI);
-          const width = from.width + (to.width - from.width) * progress + swell * stretch;
-          const height = from.height + (to.height - from.height) * progress - swell * 1.2;
-          const centerX = from.x + from.width / 2 + (to.x + to.width / 2 - from.x - from.width / 2) * progress;
-          const centerY = from.y + from.height / 2 + (to.y + to.height / 2 - from.y - from.height / 2) * progress;
+        // The leading edge pulls ahead while the trailing edge clings to the
+        // previous tab. Limit the stretch when skipping across several tabs.
+        const pull = Math.min(42, Math.abs(to.x - from.x) * .4);
+        const frames = Array.from({ length: 13 }, (_, index) => {
+          const progress = index / 12;
+          const stretch = 4 * progress * (1 - progress) * pull;
+          const x = from.x + (to.x - from.x) * progress - stretch / 2;
+          const width = from.width + (to.width - from.width) * progress + stretch;
+          const height = from.height + (to.height - from.height) * progress;
+          const y = from.y + (to.y - from.y) * progress;
           return {
-            transform: `translate(${centerX - width / 2}px, ${centerY - height / 2}px) scale(${width / to.width}, ${height / to.height})`,
-            offset: progress,
+            transform: `translate(${x}px, ${y}px) scale(${width / to.width}, ${height / to.height})`,
           };
         });
         const timing = motionSettings();
-        const hovering = transition === "hover";
         animation = pill.animate(frames, {
-          duration: hovering ? timing.exit : timing.move,
-          easing: hovering ? timing.out : timing.inOut,
+          duration: timing.move,
+          easing: transition === "hover" ? timing.out : timing.inOut,
         });
       }
       positioned = true;
@@ -70,21 +77,37 @@ export default function SlidingPillNavigation({ page }) {
 
     const hoverLink = event => {
       if (event.pointerType !== "mouse") return;
-      const link = event.target.closest("a");
-      if (!link || link === hoveredLink) return;
+      let link = event.target.closest("a");
+      let progress = 0;
+      // Stay attached to each tab, but follow the pointer through the gap.
+      if (!link && !media.matches) {
+        for (const left of nav.querySelectorAll("a")) {
+          const right = left.nextElementSibling;
+          if (!right || right.offsetTop !== left.offsetTop) continue;
+          const start = left.getBoundingClientRect().right;
+          const end = right.getBoundingClientRect().left;
+          if (event.clientX <= start || event.clientX >= end) continue;
+          link = left;
+          progress = (event.clientX - start) / (end - start);
+          break;
+        }
+      }
+      if (!link || (link === hoveredLink && progress === gapProgress)) return;
       hoveredLink = link;
+      gapProgress = progress;
       position("hover");
     };
     const resetHover = () => {
       if (!hoveredLink) return;
       hoveredLink = null;
+      gapProgress = 0;
       position("hover");
     };
     const clearTouchHover = event => {
       if (event.pointerType !== "mouse") resetHover();
     };
 
-    nav.addEventListener("pointerover", hoverLink);
+    nav.addEventListener("pointermove", hoverLink);
     nav.addEventListener("pointerleave", resetHover);
     nav.addEventListener("pointercancel", resetHover);
     nav.addEventListener("pointerdown", clearTouchHover);
@@ -99,7 +122,7 @@ export default function SlidingPillNavigation({ page }) {
 
     return () => {
       disposed = true;
-      nav.removeEventListener("pointerover", hoverLink);
+      nav.removeEventListener("pointermove", hoverLink);
       nav.removeEventListener("pointerleave", resetHover);
       nav.removeEventListener("pointercancel", resetHover);
       nav.removeEventListener("pointerdown", clearTouchHover);
